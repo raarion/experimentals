@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src https: data:; connect-src https://api.github.com https://generativelanguage.googleapis.com https://api.groq.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="https://i.ibb.co.com/sv5stQFR/gitmoire.png">
+  <title>GitMoire — AI-Native GitHub Workspace</title>
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+
+ :root { --bg-0: #fafbfc; --bg-1: #f5f7fa; --bg-2: #eef2f7; --bg-3: #e8ecf2; --bg-glass: rgba(255, 255, 255, 0.6); --bg-glass2: rgba(255, 255, 255, 0.8); --border: rgba(200, 210, 230, 0.4); --border2: rgba(180, 195, 220, 0.6); --accent: #7c8ff7; --accent2: #b89ff9; --accent3: #6dd5d2; --accent-dim: rgba(124, 143, 247, 0.12); --text-0: #2d3748; --text-1: #5a6b82; --text-2: #8a9aae; --text-3: #b0bcc9; --red: #f5a5a5; --yellow: #f5d9a8; --green: #a8e6d5; --orange: #f5c9a8; --radius: 16px; --radius-sm: 12px; --radius-xs: 8px; --shadow: 0 4px 20px rgba(0, 0, 0, 0.06); --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.08); --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1); --sidebar-w: 280px; --terminal-h: 350px; --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif }
+
+ html, body { height: 100%; overflow: hidden }
+
+ body { font-family: var(--font-sans); background: linear-gradient(135deg, #fafbfc 0%, #f0f4f9 100%); color: var(--text-0); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased }
+
+ ::-webkit-scrollbar { width: 6px; height: 6px }
+
+ ::-webkit-scrollbar-track { background: transparent }
+
+ ::-webkit-scrollbar-thumb { background: rgba(124, 143, 247, 0.3); border-radius: 99px; transition: background var(--transition) }
+
+ ::-webkit-scrollbar-thumb:hover { background: rgba(124, 143, 247, 0.5) }
+
+ #app { display: flex; height: 100dvh; overflow: hidden; position: relative }
+
+ #topbar { position: fixed; top: 0; left: 0; right: 0; height: 48px; background: rgba(250, 251, 252, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; z-index: 100; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) }
+
+ .topbar-left { display: flex; align-items: center; gap: 12px }
+
+ .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--text-0); text-decoration: none; background: linear-gradient(135deg, #7c8ff7, #b89ff9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
+
+ .logo-icon { width: 28px; height: 28px; border-radius: 10px; background: linear-gradient(135deg, #7c8ff7, #b89ff9); display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; box-shadow: 0 4px 12px rgba(124, 143, 247, 0.25) }
+ 
+ .welcome-icon { width: 110px; height: 110px; border-radius: 40px; background: linear-gradient(135deg, #7c8ff7, #b89ff9); display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; box-shadow: 0 4px 12px rgba(124, 143, 247, 0.25) }
+
+ .repo-pill { display: flex; align-items: center; gap: 6px; background: var(--bg-glass); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 12px; color: var(--text-1); cursor: pointer; transition: all var(--transition); backdrop-filter: blur(8px) }
+
+ .repo-pill:hover { border-color: var(--border2); color: var(--text-0); background: var(--bg-glass2); box-shadow: 0 2px 8px rgba(124, 143, 247, 0.1) }
+
+ .topbar-right { display: flex; align-items: center; gap: 8px }
+
+ .tb-btn { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: var(--radius-xs); border: 1px solid var(--border); background: var(--bg-glass); color: var(--text-1); cursor: pointer; font-size: 12px; transition: all var(--transition); font-family: var(--font-sans); white-space: nowrap; backdrop-filter: blur(8px) }
+
+ .tb-btn:hover { border-color: var(--border2); color: var(--text-0); background: var(--bg-glass2); transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) }
+
+ .tb-btn.accent { background: linear-gradient(135deg, #7c8ff7, #b89ff9); border-color: transparent; color: white; font-weight: 600; box-shadow: 0 4px 12px rgba(124, 143, 247, 0.25) }
+
+ .tb-btn.accent:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(124, 143, 247, 0.35) }
+
+ .tb-btn.green-accent { background: linear-gradient(135deg, #a8e6d5, #7dd3c0); border-color: transparent; color: #2d3748; font-weight: 600; box-shadow: 0 4px 12px rgba(168, 230, 213, 0.25) }
+
+ .tb-btn.green-accent:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(168, 230, 213, 0.35) }
+
+ .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); transition: all var(--transition) }
+
+ .status-dot.connected { background: var(--green); box-shadow: 0 0 8px rgba(168, 230, 213, 0.6) }
+
+ #main { display: flex; flex: 1; margin-top: 48px; height: calc(100dvh - 48px); overflow: hidden }
+
+ #sidebar { width: var(--sidebar-w); min-width: 200px; max-width: 400px; display: flex; flex-direction: column; background: var(--bg-1); border-right: 1px solid var(--border); overflow: hidden; transition: width var(--transition); position: relative }
+
+ #sidebar.collapsed { width: 0; min-width: 0 }
+
+ .sidebar-section { padding: 14px; border-bottom: 1px solid var(--border) }
+
+ .sidebar-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-2); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between }
+
+ .sidebar-title-actions { display: flex; gap: 4px }
+
+ .branch-select { width: 100%; background: var(--bg-2); border: 1px solid var(--border); color: var(--text-0); padding: 8px 12px; border-radius: var(--radius-xs); font-size: 12px; font-family: var(--font-sans); cursor: pointer; transition: all var(--transition); outline: none }
+
+ .branch-select:hover, .branch-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 143, 247, 0.1) }
+
+ #file-tree { flex: 1; overflow-y: auto; padding: 8px }
+
+ .tree-empty { color: var(--text-2); font-size: 12px; text-align: center; padding: 20px }
+
+ .tree-node { user-select: none }
+
+ .tree-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--radius-xs); cursor: pointer; font-size: 12px; color: var(--text-1); transition: all var(--transition); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+ .tree-item:hover { background: rgba(124, 143, 247, 0.08); color: var(--text-0); transform: translateX(2px) }
+
+ .tree-item.selected { background: rgba(124, 143, 247, 0.15); color: var(--accent); font-weight: 500 }
+
+ .tree-item.folder { font-weight: 500 }
+
+ .tree-icon { font-size: 12px; flex-shrink: 0; opacity: 0.8 }
+
+ .tree-children { padding-left: 14px }
+
+ .tree-children.hidden { display: none }
+
+ .changed-file, .staged-file-row { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--radius-xs); font-size: 11px; color: var(--text-1); transition: all var(--transition) }
+
+ .cf-badge.M { background: rgba(245, 217, 168, 0.25); color: #d4a574; font-weight: 600; padding: 2px 6px; border-radius: 4px }
+
+ .cf-badge.A { background: rgba(168, 230, 213, 0.25); color: #5db8a0; font-weight: 600; padding: 2px 6px; border-radius: 4px }
+
+ .cf-badge.D { background: rgba(245, 165, 165, 0.25); color: #d97a7a; font-weight: 600; padding: 2px 6px; border-radius: 4px }
+
+ .staged-file-row .remove-staged { margin-left: auto; cursor: pointer; color: var(--text-3); font-size: 12px; transition: all var(--transition) }
+
+ .staged-file-row .remove-staged:hover { color: var(--red); transform: scale(1.2) }
+
+ .ctx-file { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--radius-xs); background: rgba(124, 143, 247, 0.08); border: 1px solid rgba(124, 143, 247, 0.15); font-size: 11px; color: var(--text-1); margin-bottom: 4px; transition: all var(--transition) }
+
+ .ctx-file:hover { background: rgba(124, 143, 247, 0.12); border-color: rgba(124, 143, 247, 0.25) }
+
+ .ctx-remove { margin-left: auto; cursor: pointer; color: var(--text-3); font-size: 11px; transition: all var(--transition) }
+
+ .ctx-remove:hover { color: var(--red); transform: scale(1.2) }
+
+ #center { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative }
+
+ #chat-area { flex: 1; overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(240, 244, 249, 0.3)) }
+
+ #welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 20px; text-align: center; padding: 40px }
+
+ .welcome-icon { font-size: 56px; margin-bottom: 8px; animation: float 3s ease-in-out infinite }
+
+ @keyframes float { 0%, 100% { transform: translateY(0px) } 50% { transform: translateY(-8px) } }
+
+ .welcome-title { font-size: 24px; font-weight: 700; color: var(--text-0); background: linear-gradient(135deg, #7c8ff7, #b89ff9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text }
+
+ .welcome-sub { color: var(--text-1); font-size: 14px; max-width: 440px; line-height: 1.7 }
+
+ .welcome-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px }
+
+ .suggestion-chip { padding: 10px 18px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-glass); color: var(--text-1); cursor: pointer; font-size: 12px; transition: all var(--transition); backdrop-filter: blur(8px); font-weight: 500 }
+
+ .suggestion-chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(124, 143, 247, 0.12); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(124, 143, 247, 0.15) }
+
+ .msg { display: flex; flex-direction: column; gap: 6px; animation: fadeUp 0.3s ease; max-width: 100% }
+
+ @keyframes fadeUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
+
+ .msg-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-2) }
+
+ .msg-avatar { width: 28px; height: 28px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) }
+
+ .msg-avatar.user { background: linear-gradient(135deg, #7c8ff7, #b89ff9); color: white }
+
+ .msg-avatar.ai { background: linear-gradient(135deg, #a8e6d5, #7dd3c0); color: white }
+
+ .msg-avatar.system { background: var(--bg-2); border: 1px solid var(--border); color: var(--text-2) }
+
+ .msg-body { padding: 14px 16px; border-radius: var(--radius-sm); font-size: 13.5px; line-height: 1.7; transition: all var(--transition) }
+
+ .msg-body.user { background: linear-gradient(135deg, rgba(124, 143, 247, 0.12), rgba(184, 159, 249, 0.08)); border: 1px solid rgba(124, 143, 247, 0.2); margin-left: 8px; color: var(--text-0) }
+
+ .msg-body.ai { background: linear-gradient(135deg, rgba(168, 230, 213, 0.1), rgba(125, 211, 192, 0.08)); border: 1px solid rgba(168, 230, 213, 0.2); color: var(--text-0) }
+
+ .msg-body.system { background: transparent; border: 1px dashed var(--border); color: var(--text-2); font-size: 12px }
+
+ .msg-body code { font-family: var(--font-mono); font-size: 12px; background: rgba(124, 143, 247, 0.12); padding: 2px 6px; border-radius: 4px; color: var(--accent); font-weight: 500 }
+
+ .msg-body pre { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; overflow-x: auto; margin: 8px 0 }
+
+ .msg-body pre code { background: none; padding: 0; color: var(--text-0) }
+
+ .msg-body strong { color: var(--text-0); font-weight: 700 }
+
+ .msg-body em { color: var(--text-1) }
+
+ .msg-body ul, .msg-body ol { padding-left: 18px }
+
+ .msg-body li { margin: 3px 0 }
+
+ .msg-body h1, .msg-body h2, .msg-body h3 { color: var(--text-0); margin: 10px 0 6px; font-weight: 700 }
+
+ .msg-body h1 { font-size: 16px }
+
+ .msg-body h2 { font-size: 15px }
+
+ .msg-body h3 { font-size: 14px }
+
+ .msg-body a { color: var(--accent); text-decoration: none; font-weight: 500; transition: all var(--transition) }
+
+ .msg-body a:hover { text-decoration: underline; opacity: 0.8 }
+
+ .msg-body hr { border: none; border-top: 1px solid var(--border); margin: 10px 0 }
+
+ .msg-body blockquote { border-left: 3px solid var(--accent); padding-left: 12px; color: var(--text-1); margin: 6px 0; font-style: italic }
+
+ .op-preview { margin-top: 12px; background: linear-gradient(135deg, rgba(124, 143, 247, 0.08), rgba(168, 230, 213, 0.08)); border: 1px solid rgba(124, 143, 247, 0.2); border-radius: var(--radius-sm); overflow: hidden }
+
+ .op-preview-header { padding: 10px 14px; background: rgba(124, 143, 247, 0.12); border-bottom: 1px solid rgba(124, 143, 247, 0.2); font-size: 11px; color: var(--accent); font-weight: 700; display: flex; align-items: center; gap: 6px }
+
+ .op-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px }
+
+ .op-item { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-1); font-family: var(--font-mono) }
+
+ .op-badge { font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 5px; text-transform: uppercase; white-space: nowrap }
+
+ .op-badge.create { background: rgba(168, 230, 213, 0.25); color: #5db8a0 }
+
+ .op-badge.update { background: rgba(245, 217, 168, 0.25); color: #d4a574 }
+
+ .op-badge.delete { background: rgba(245, 165, 165, 0.25); color: #d97a7a }
+
+ .op-badge.branch { background: rgba(124, 143, 247, 0.25); color: var(--accent) }
+
+ .op-badge.read { background: rgba(200, 210, 230, 0.2); color: var(--text-2) }
+
+ .op-actions { padding: 12px 14px; border-top: 1px solid rgba(124, 143, 247, 0.2); display: flex; gap: 8px }
+
+ .btn-execute { padding: 8px 18px; background: linear-gradient(135deg, #a8e6d5, #7dd3c0); color: #2d3748; border: none; border-radius: var(--radius-xs); font-weight: 700; font-size: 12px; cursor: pointer; transition: all var(--transition); font-family: var(--font-sans); box-shadow: 0 4px 12px rgba(168, 230, 213, 0.25) }
+
+ .btn-execute:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(168, 230, 213, 0.35) }
+
+ .btn-execute:disabled { opacity: 0.5; cursor: not-allowed; transform: none }
+
+ .btn-cancel { padding: 8px 18px; background: transparent; color: var(--text-1); border: 1px solid var(--border); border-radius: var(--radius-xs); font-size: 12px; cursor: pointer; transition: all var(--transition); font-family: var(--font-sans) }
+
+ .btn-cancel:hover { border-color: var(--red); color: var(--red); background: rgba(245, 165, 165, 0.08) }
+
+ .typing-indicator { display: flex; align-items: center; gap: 4px; padding: 4px 0 }
+
+ .typing-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: typingBounce 1.4s ease infinite }
+
+ .typing-dot:nth-child(2) { animation-delay: 0.2s }
+
+ .typing-dot:nth-child(3) { animation-delay: 0.4s }
+
+ @keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4 } 30% { transform: translateY(-4px); opacity: 1 } }
+
+ .commit-suggestion { margin-top: 10px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--accent) }
+
+ .commit-label { font-size: 10px; color: var(--text-2); font-family: var(--font-sans); margin-bottom: 4px; font-weight: 600 }
+
+ #input-area { padding: 16px 20px; border-top: 1px solid var(--border); background: var(--bg-1) }
+
+ .input-context { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap }
+
+ .ctx-tag { display: flex; align-items: center; gap: 4px; background: linear-gradient(135deg, rgba(124, 143, 247, 0.12), rgba(168, 230, 213, 0.08)); border: 1px solid rgba(124, 143, 247, 0.2); border-radius: 6px; padding: 4px 10px; font-size: 11px; color: var(--accent); font-weight: 500; transition: all var(--transition) }
+
+ .ctx-tag:hover { border-color: var(--accent); background: rgba(124, 143, 247, 0.15) }
+
+ .input-row { display: flex; align-items: flex-end; gap: 10px }
+
+ #chat-input { flex: 1; background: var(--bg-2); border: 1px solid var(--border); color: var(--text-0); font-size: 13.5px; font-family: var(--font-sans); padding: 12px 14px; resize: none; min-height: 44px; max-height: 140px; transition: all var(--transition); outline: none; line-height: 1.5; border-radius: var(--radius-xs) }
+
+ #chat-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 143, 247, 0.1); background: var(--bg-glass) }
+
+ #chat-input::placeholder { color: var(--text-3) }
+
+ .send-btn { width: 44px; height: 44px; border-radius: var(--radius-xs); background: linear-gradient(135deg, #7c8ff7, #b89ff9); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--transition); flex-shrink: 0; font-size: 16px; box-shadow: 0 4px 12px rgba(124, 143, 247, 0.25); font-weight: 700 }
+
+ .send-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(124, 143, 247, 0.35) }
+
+ .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none }
+
+ .input-hint { font-size: 10px; color: var(--text-3); margin-top: 8px }
+
+ #terminal-wrapper { border-top: 1px solid var(--border); background: linear-gradient(to bottom, var(--bg-1), var(--bg-0)); transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; height: 0 }
+
+ #terminal-wrapper.open { height: var(--terminal-h) }
+
+ #terminal-toggle { position: absolute; bottom: calc(var(--terminal-h) + 80px); right: 20px; background: linear-gradient(135deg, rgba(124, 143, 247, 0.12), rgba(168, 230, 213, 0.08)); border: 1px solid var(--border); color: var(--text-1); cursor: pointer; font-size: 10px; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-xs); z-index: 10; transition: all var(--transition); font-family: var(--font-sans); letter-spacing: 0.5px; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) }
+
+ #terminal-toggle.terminal-open { bottom: calc(var(--terminal-h) + 76px) }
+
+ #terminal-toggle:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124, 143, 247, 0.15) }
+
+ .terminal-header { padding: 8px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: linear-gradient(to right, rgba(124, 143, 247, 0.08), transparent) }
+
+ .terminal-title { font-size: 10px; color: var(--text-2); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 6px }
+
+ .terminal-controls { display: flex; gap: 4px }
+
+ .terminal-ctrl-btn { padding: 4px 10px; background: transparent; border: 1px solid var(--border); color: var(--text-2); cursor: pointer; border-radius: 5px; font-size: 10px; font-family: var(--font-sans); transition: all var(--transition) }
+
+ .terminal-ctrl-btn:hover { color: var(--text-0); border-color: var(--accent); background: rgba(124, 143, 247, 0.08) }
+
+ #terminal-output { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-1); padding: 12px 14px; height: calc(var(--terminal-h) - 38px); overflow-y: auto; line-height: 1.6 }
+
+ .log-line { display: flex; gap: 8px; margin-bottom: 2px }
+
+ .log-time { color: var(--text-3); flex-shrink: 0 }
+
+ .log-prefix { flex-shrink: 0; font-weight: 600 }
+
+ .log-prefix.info { color: var(--accent) }
+
+ .log-prefix.ok { color: var(--green) }
+
+ .log-prefix.err { color: var(--red) }
+
+ .log-prefix.warn { color: var(--yellow) }
+
+ .log-prefix.exec { color: var(--orange) }
+
+ .log-msg { color: var(--text-1); word-break: break-all }
+
+ .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(8px); z-index: 200; display: flex; align-items: center; justify-content: center; animation: fadeIn 0.2s ease; padding: 16px }
+
+ @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+ .modal { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--radius); width: 100%; max-width: 600px; box-shadow: var(--shadow-lg); animation: slideUp 0.25s cubic-bezier(0.4, 0, 0.2, 1); max-height: 90vh; overflow-y: auto }
+
+ @keyframes slideUp { from { opacity: 0; transform: translateY(16px) scale(0.98) } to { opacity: 1; transform: none } }
+
+ .modal-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between }
+
+ .modal-title { font-size: 16px; font-weight: 700; color: var(--text-0) }
+
+ .modal-close { background: none; border: none; color: var(--text-2); cursor: pointer; font-size: 18px; padding: 4px 8px; border-radius: 6px; transition: all var(--transition) }
+
+ .modal-close:hover { color: var(--text-0); background: rgba(124, 143, 247, 0.1) }
+
+ .modal-body { padding: 20px }
+
+ .modal-footer { padding: 16px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px }
+
+ .form-group { margin-bottom: 16px }
+
+ .form-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px }
+
+ .form-input { width: 100%; background: var(--bg-2); border: 1px solid var(--border); color: var(--text-0); padding: 10px 12px; border-radius: var(--radius-xs); font-size: 13px; font-family: var(--font-sans); transition: all var(--transition); outline: none }
+
+ .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 143, 247, 0.1); background: var(--bg-glass) }
+
+ .form-input::placeholder { color: var(--text-3) }
+
+ .form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235a6b82' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px }
+
+ .form-hint { font-size: 11px; color: var(--text-2); margin-top: 6px }
+
+ .form-section { margin-bottom: 20px }
+
+ .form-section-title { font-size: 13px; font-weight: 700; color: var(--text-0); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border) }
+
+ .tab-nav { display: flex; gap: 2px; margin-bottom: 18px; background: var(--bg-2); border-radius: var(--radius-xs); padding: 4px }
+
+ .tab-btn { flex: 1; padding: 10px 14px; border: none; background: transparent; color: var(--text-2); cursor: pointer; font-size: 12px; font-weight: 600; border-radius: 6px; transition: all var(--transition); font-family: var(--font-sans); text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px }
+
+ .tab-btn.active { background: linear-gradient(135deg, rgba(124, 143, 247, 0.15), rgba(168, 230, 213, 0.1)); color: var(--accent); box-shadow: 0 2px 6px rgba(124, 143, 247, 0.15) }
+
+ .tab-btn:hover:not(.active) { color: var(--text-1); background: rgba(124, 143, 247, 0.08) }
+
+ .tab-panel { display: none }
+
+ .tab-panel.active { display: block }
+
+ .drop-zone { border: 2px dashed var(--border2); border-radius: var(--radius-sm); padding: 30px 20px; text-align: center; cursor: pointer; transition: all var(--transition); background: linear-gradient(135deg, rgba(124, 143, 247, 0.08), rgba(168, 230, 213, 0.08)) }
+
+ .drop-zone:hover, .drop-zone.drag-over { border-color: var(--accent); background: linear-gradient(135deg, rgba(124, 143, 247, 0.15), rgba(168, 230, 213, 0.12)); box-shadow: 0 4px 12px rgba(124, 143, 247, 0.15) }
+
+ .drop-zone-icon { font-size: 36px; margin-bottom: 8px }
+
+ .drop-zone-text { font-size: 12px; color: var(--text-1); font-weight: 500 }
+
+ .drop-zone-hint { font-size: 10px; color: var(--text-3); margin-top: 4px }
+
+ .file-selected-info { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: linear-gradient(135deg, rgba(168, 230, 213, 0.12), rgba(125, 211, 192, 0.08)); border: 1px solid rgba(168, 230, 213, 0.2); border-radius: var(--radius-xs); margin-top: 10px; font-size: 12px; color: var(--green); font-weight: 500 }
+
+ .file-selected-info .remove-file { margin-left: auto; cursor: pointer; color: var(--text-2); font-size: 14px; transition: all var(--transition) }
+
+ .file-selected-info .remove-file:hover { color: var(--red); transform: scale(1.2) }
+
+ .paste-textarea { width: 100%; min-height: 180px; background: var(--bg-2); border: 1px solid var(--border); color: var(--text-0); padding: 12px; border-radius: var(--radius-xs); font-family: var(--font-mono); font-size: 12px; resize: vertical; transition: all var(--transition); outline: none; line-height: 1.6 }
+
+ .paste-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 143, 247, 0.1) }
+
+ .char-count { font-size: 10px; color: var(--text-3); text-align: right; margin-top: 6px }
+
+ .provider-tabs { display: flex; gap: 8px; margin-bottom: 16px }
+
+ .provider-tab { flex: 1; padding: 10px; border-radius: var(--radius-xs); border: 1px solid var(--border); background: transparent; color: var(--text-1); cursor: pointer; font-size: 12px; font-weight: 600; transition: all var(--transition); font-family: var(--font-sans); text-align: center }
+
+ .provider-tab.active { border-color: var(--accent); background: rgba(124, 143, 247, 0.12); color: var(--accent); box-shadow: 0 2px 6px rgba(124, 143, 247, 0.15) }
+
+ .provider-tab:hover:not(.active) { border-color: var(--border2); background: rgba(124, 143, 247, 0.08) }
+
+ .btn-primary { padding: 10px 22px; background: linear-gradient(135deg, #7c8ff7, #b89ff9); color: white; border: none; border-radius: var(--radius-xs); font-weight: 700; font-size: 13px; cursor: pointer; transition: all var(--transition); font-family: var(--font-sans); box-shadow: 0 4px 12px rgba(124, 143, 247, 0.25) }
+
+ .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(124, 143, 247, 0.35) }
+
+ .btn-secondary { padding: 10px 22px; background: transparent; color: var(--text-1); border: 1px solid var(--border); border-radius: var(--radius-xs); font-size: 13px; cursor: pointer; transition: all var(--transition); font-family: var(--font-sans); font-weight: 500 }
+
+ .btn-secondary:hover { border-color: var(--border2); color: var(--text-0); background: rgba(124, 143, 247, 0.08) }
+
+ .btn-danger { background: var(--red); color: white }
+
+ .btn-danger:hover { background: #f08888; transform: translateY(-2px) }
+
+ .btn-success { background: linear-gradient(135deg, #a8e6d5, #7dd3c0); color: #2d3748; font-weight: 700; border: none; box-shadow: 0 4px 12px rgba(168, 230, 213, 0.25) }
+
+ .btn-success:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(168, 230, 213, 0.35) }
+
+ #toast-container { position: fixed; top: 56px; right: 16px; z-index: 999; display: flex; flex-direction: column; gap: 8px; pointer-events: none }
+
+ .toast { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; display: flex; align-items: center; gap: 12px; min-width: 280px; max-width: 380px; box-shadow: var(--shadow-lg); pointer-events: auto; animation: toastIn 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 13px }
+
+ @keyframes toastIn { from { opacity: 0; transform: translateX(20px) } to { opacity: 1; transform: none } }
+
+ .toast.removing { animation: toastOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards }
+
+ @keyframes toastOut { to { opacity: 0; transform: translateX(20px) } }
+
+ .toast-icon { font-size: 16px; flex-shrink: 0 }
+
+ .toast-body { flex: 1 }
+
+ .toast-title { font-weight: 700; color: var(--text-0); font-size: 12px }
+
+ .toast-msg { color: var(--text-1); font-size: 11px; margin-top: 2px }
+
+ .toast.success .toast-icon { color: var(--green) }
+
+ .toast.error .toast-icon { color: var(--red) }
+
+ .toast.warning .toast-icon { color: var(--yellow) }
+
+ .toast.info .toast-icon { color: var(--accent) }
+
+ .resizer { width: 4px; cursor: col-resize; background: transparent; flex-shrink: 0; transition: background 0.2s }
+
+ .resizer:hover, .resizer.dragging { background: rgba(124, 143, 247, 0.3) }
+
+ .icon-btn { background: none; border: none; color: var(--text-2); cursor: pointer; padding: 6px; border-radius: 6px; font-size: 13px; line-height: 1; transition: all var(--transition); display: flex; align-items: center; justify-content: center }
+
+ .icon-btn:hover { color: var(--text-0); background: rgba(124, 143, 247, 0.1); transform: scale(1.05) }
+
+ .spinner { width: 16px; height: 16px; border: 2px solid var(--bg-2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block }
+
+ @keyframes spin { to { transform: rotate(360deg) } }
+
+ .key-badge { background: linear-gradient(135deg, rgba(124, 143, 247, 0.12), rgba(168, 230, 213, 0.08)); border: 1px solid rgba(124, 143, 247, 0.2); border-radius: 4px; padding: 2px 6px; font-family: var(--font-mono); font-size: 10px; color: var(--accent); font-weight: 600 }
+
+ .expiry-badge { font-size: 10px; color: var(--text-2); display: flex; align-items: center; gap: 4px; background: rgba(124, 143, 247, 0.08); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(124, 143, 247, 0.15) }
+
+ .expiry-badge.warning { color: var(--yellow); background: rgba(245, 217, 168, 0.08); border-color: rgba(245, 217, 168, 0.2) }
+
+ #drag-overlay { position: fixed; inset: 0; background: rgba(124, 143, 247, 0.12); border: 2px dashed var(--accent); z-index: 1000; display: none; align-items: center; justify-content: center; font-size: 20px; color: var(--accent); pointer-events: none; font-weight: 700 }
+
+ ::selection { background: rgba(124, 143, 247, 0.25); color: var(--text-0) }
+
+ .content-preview { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-xs); padding: 12px; max-height: 140px; overflow-y: auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-1); white-space: pre-wrap; word-break: break-all; margin-top: 8px }
+
+ .content-preview-label { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; font-weight: 600 }
+
+ .diff-line { font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border-radius: 4px }
+
+ .diff-line.add { background: rgba(168, 230, 213, 0.2); color: #5db8a0 }
+
+ .diff-line.rem { background: rgba(245, 165, 165, 0.2); color: #d97a7a }
+
+ .diff-line.ctx { color: var(--text-3) }
+
+ .settings-nav { display: flex; flex-direction: column; gap: 2px }
+
+ .settings-nav-item { padding: 10px 12px; border-radius: var(--radius-xs); cursor: pointer; font-size: 12px; color: var(--text-1); display: flex; align-items: center; gap: 8px; transition: all var(--transition); font-weight: 500 }
+
+ .settings-nav-item:hover { background: rgba(124, 143, 247, 0.1); color: var(--text-0) }
+
+ .settings-nav-item.active { background: rgba(124, 143, 247, 0.15); color: var(--accent) }
+
+ .settings-layout { display: flex; gap: 16px }
+
+ .settings-sidebar { width: 140px; flex-shrink: 0 }
+
+ .settings-content { flex: 1 }
+
+ @media (max-width: 768px) { :root { --sidebar-w: 0px } #sidebar { position: fixed; left: 0; top: 48px; bottom: 0; z-index: 50; width: 280px; transform: translateX(-100%); transition: transform 0.3s } #sidebar.mobile-open { transform: translateX(0) } .resizer { display: none } #terminal-toggle { bottom: 70px; right: 10px } .tb-btn span.btn-label { display: none } }
+  </style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebar-toggle" title="Toggle sidebar" style="font-size:16px;">☰</button>
+      <a href="#" class="logo"><div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+<path d="M 6.03 2C 6.45 2.01 6.82 2.29 6.95 2.68L 8.72 8L 15.28 8L 17.05 2.68C 17.18 2.29 17.55 2.01 17.97 2C 18.39 1.99 18.77 2.24 18.93 2.63L 21.83 9.87C 22.64 11.92 22.03 14.26 20.31 15.63L 13.25 21.28C 12.52 21.87 11.48 21.87 10.75 21.28L 3.69 15.63C 1.97 14.26 1.36 11.92 2.17 9.87L 5.07 2.63C 5.23 2.24 5.61 1.99 6.03 2Z" fill="white" fill-opacity="1" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 5.21 16.81L 8.13 19.11L 8.1 15.56L 10.52 15.8L 8.65 9.54L 7.94 13.19L 4.31 12.53Z" fill="#F55036" fill-opacity="1" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 18.22 6.22Q 17.91 9.49 14.78 10.23Q 17.7 10.82 18.22 13.73Q 18.43 11.01 21.75 10.32Q 18.76 9.4 18.24 6.37" fill="#4285F4" fill-opacity="1" stroke="#4285F4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 15.86 14.42Q 15.96 13.39 16.94 13.16Q 16.02 12.97 15.86 12.06Q 15.79 12.92 14.75 13.13Q 15.69 13.42 15.85 14.37" fill="#8098ff" fill-opacity="1" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>GitMoire</a>
+      <div class="repo-pill" id="repo-pill" onclick="showSettings('repo')">
+        <span id="repo-pill-icon">📦</span><span id="repo-pill-text">No repo connected</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="expiry-badge" id="expiry-badge" style="display:none;"></div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)">
+        <div class="status-dot" id="status-dot"></div><span id="status-text">Not connected</span>
+      </div>
+      <button class="tb-btn green-accent" onclick="showNewFileModal()">＋ <span class="btn-label">New File</span></button>
+      <button class="tb-btn" onclick="showSettings('ai')">⚙ <span class="btn-label">Settings</span></button>
+      <button class="tb-btn accent" onclick="syncRepo()">↻ <span class="btn-label">Sync</span></button>
+    </div>
+  </header>
+  <div id="main">
+    <aside id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Branch<div class="sidebar-title-actions"><button class="icon-btn" onclick="showCreateBranchModal()">＋</button></div></div>
+        <select class="branch-select" id="branch-select" onchange="changeBranch(this.value)"><option value="">— select branch —</option></select>
+      </div>
+      <div class="sidebar-section" style="border-bottom:none; flex:1; display:flex; flex-direction:column; overflow:hidden; padding-bottom:0;">
+        <div class="sidebar-title">Repository<div class="sidebar-title-actions"><button class="icon-btn" onclick="syncRepo()">↻</button><button class="icon-btn" onclick="collapseAll()">⊟</button></div></div>
+        <div id="file-tree"><div class="tree-empty">Connect a repo to see files</div></div>
+      </div>
+      <div class="sidebar-section" style="border-top:1px solid var(--border);border-bottom:none;">
+<div class="sidebar-title">AI Context
+  <div class="sidebar-title-actions">
+    <button class="icon-btn" onclick="Minifier.minifyMarkedFiles()" title="Minify marked JS files">⚡</button>
+    <button class="icon-btn" onclick="clearContext()">✕</button>
+  </div>
+</div>
+        <div id="context-files"><div class="tree-empty" style="padding:8px 0;">No files selected</div></div>
+      </div>
+      <div class="sidebar-section" style="border-top:1px solid var(--border);">
+        <div class="sidebar-title">Changes</div>
+        <div id="changed-files"><div class="tree-empty" style="padding:8px 0;">No changes</div></div>
+      </div>
+      <div class="sidebar-section" id="staged-files-section" style="border-top:1px solid var(--border);">
+        <div class="sidebar-title">📋 Staged Files (Local)
+          <div class="sidebar-title-actions">
+            <button class="icon-btn" id="commit-staged-btn" title="Commit all staged files via chat" onclick="commitStagedFiles()" disabled>⬆️</button>
+          </div>
+        </div>
+        <div id="staged-files"><div class="tree-empty" style="padding:8px 0;">No staged files</div></div>
+      </div>
+    </aside>
+    <div class="resizer" id="resizer"></div>
+    <main id="center">
+      <div id="chat-area">
+        <div id="welcome">
+          <div class="welcome-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100" height="100" fill="none" stroke="currentColor">
+<path d="M 6.03 2C 6.45 2.01 6.82 2.29 6.95 2.68L 8.72 8L 15.28 8L 17.05 2.68C 17.18 2.29 17.55 2.01 17.97 2C 18.39 1.99 18.77 2.24 18.93 2.63L 21.83 9.87C 22.64 11.92 22.03 14.26 20.31 15.63L 13.25 21.28C 12.52 21.87 11.48 21.87 10.75 21.28L 3.69 15.63C 1.97 14.26 1.36 11.92 2.17 9.87L 5.07 2.63C 5.23 2.24 5.61 1.99 6.03 2Z" fill="white" fill-opacity="1" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 5.21 16.81L 8.13 19.11L 8.1 15.56L 10.52 15.8L 8.65 9.54L 7.94 13.19L 4.31 12.53Z" fill="#F55036" fill-opacity="1" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 18.22 6.22Q 17.91 9.49 14.78 10.23Q 17.7 10.82 18.22 13.73Q 18.43 11.01 21.75 10.32Q 18.76 9.4 18.24 6.37" fill="#4285F4" fill-opacity="1" stroke="#4285F4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 15.86 14.42Q 15.96 13.39 16.94 13.16Q 16.02 12.97 15.86 12.06Q 15.79 12.92 14.75 13.13Q 15.69 13.42 15.85 14.37" fill="#8098ff" fill-opacity="1" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="welcome-title">GitMoire — AI GitHub Workspace</div>
+          <div class="welcome-sub">Chat with AI to manage your GitHub repository. Stage files locally, then commit them together.</div>
+          <div class="welcome-actions">
+            <div class="suggestion-chip" onclick="quickPrompt('List all files in the repository')">📋 List files</div>
+            <div class="suggestion-chip" onclick="quickPrompt('Create a new README.md file with basic project info')">📝 Create README</div>
+            <div class="suggestion-chip" onclick="quickPrompt('Show me the recent changes in this repo')">🔍 Show changes</div>
+            <div class="suggestion-chip" onclick="quickPrompt('Create a new branch called feature/update')">🌿 New branch</div>
+            <div class="suggestion-chip" onclick="showNewFileModal()" style="border-color:var(--green);color:var(--green);">＋ Stage New File</div>
+            <div class="suggestion-chip" onclick="commitStagedFiles()" id="welcome-commit-staged" style="display:none;">📦 Commit Staged Files</div>
+          </div>
+        </div>
+      </div>
+      <div id="input-area">
+        <div class="input-context" id="input-context-tags"></div>
+        <div class="input-row">
+          <textarea id="chat-input" placeholder="Describe what you want to do…" rows="1"></textarea>
+          <button class="send-btn" id="send-btn" onclick="handleSend()" title="Send (Enter)">➤</button>
+        </div>
+        <div class="input-hint"><span class="key-badge">Enter</span> send &nbsp;<span class="key-badge">/commit-staged</span> commit all staged &nbsp;<span class="key-badge">Ctrl+N</span> new file</div>
+      </div>
+      <button id="terminal-toggle" onclick="toggleTerminal()">▸ LOGS</button>
+      <div id="terminal-wrapper">
+        <div class="terminal-header"><div class="terminal-title">⬛ Execution Logs</div><div class="terminal-controls"><button class="terminal-ctrl-btn" onclick="clearTerminal()">Clear</button><button class="terminal-ctrl-btn" onclick="toggleTerminal()">✕</button></div></div>
+        <div id="terminal-output"></div>
+      </div>
+    </main>
+  </div>
+  <div id="toast-container"></div>
+  <div id="drag-overlay">📂 Drop file to stage locally</div>
+</div>
+
+<script>
+'use strict';
+
+const APP_VERSION = '1.5.0-SECURE';
+const STORAGE_KEY = 'GitMoire_v1';
+const EXPIRY_DAYS = 7;
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+const State = {
+  provider: 'gemini', aiModel: '', apiKey: '', githubToken: '', githubUser: '', githubRepo: '',
+  connected: false, currentBranch: '', branches: [], repoTree: [], contextFiles: [], changedFiles: [],
+  chatHistory: [], messages: [], pendingOperation: null, isThinking: false,
+  terminalOpen: false, sidebarOpen: true, syncInProgress: false,
+  newFileTab: 'upload', uploadedFileData: null, stagedFiles: [], commitStagedRequested: false
+};
+
+// ============================================================
+// ===== UTILS: SAFE ENCODING & ESCAPING =====
+// ============================================================
+function escapeHtml(str) { 
+  if (typeof str !== 'string') return ''; 
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); 
+}
+
+function base64Encode(str) {
+  try {
+    const utf8Bytes = new TextEncoder().encode(str);
+    const binaryStr = Array.from(utf8Bytes, b => String.fromCharCode(b)).join('');
+    return btoa(binaryStr);
+  } catch (e) {
+    console.error('[Base64Encode Error]', e);
+    throw new Error('Failed to encode file content');
+  }
+}
+
+function base64Decode(b64Str) {
+  try {
+    // atob handles whitespace, no need to manually remove newlines
+    const binaryStr = atob(b64Str.trim());
+    const bytes = new Uint8Array(binaryStr.length);
+    for (let i = 0; i < binaryStr.length; i++) bytes[i] = binaryStr.charCodeAt(i);
+    return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+  } catch (e) {
+    console.error('[Base64Decode Error]', e);
+    return '[Invalid File Content]';
+  }
+}
+
+function getFileIcon(name) { 
+  const ext = name.split('.').pop()?.toLowerCase() || ''; 
+  const icons = { js:'🟨',ts:'🔷',jsx:'⚛',tsx:'⚛',html:'🌐',css:'🎨',scss:'🎨',sass:'🎨',json:'📋',md:'📝',txt:'📄',py:'🐍',rb:'💎',go:'🔵',rs:'🦀',java:'☕',kt:'🔷',swift:'🍊',php:'🐘',sh:'⬛',yaml:'⚙',yml:'⚙',toml:'⚙',env:'🔒',gitignore:'👻',png:'🖼',jpg:'🖼',jpeg:'🖼',svg:'🖼',gif:'🖼',pdf:'📕',zip:'📦',tar:'📦',dockerfile:'🐳',lock:'🔒' }; 
+  return icons[ext] || (name.startsWith('.') ? '⚙' : '📄'); 
+}
+
+function isValidBranchName(name) {
+  if (!name || name.trim() === '') return false;
+  const validPattern = /^[a-zA-Z0-9._\/-]+$/;
+  if (!validPattern.test(name)) return false;
+  if (name.startsWith('-') || name.startsWith('.')) return false;
+  if (name.endsWith('.lock')) return false;
+  if (name.includes('..')) return false;
+  if (name.includes('//')) return false;
+  return true;
+}
+
+// ============================================================
+// ===== STORAGE =====
+// ============================================================
+const Storage = {
+  save() {
+    try {
+      const data = {
+        ts: Date.now(), provider: State.provider, aiModel: State.aiModel,
+        apiKey: State.apiKey, githubToken: State.githubToken, githubUser: State.githubUser,
+        githubRepo: State.githubRepo, chatHistory: State.chatHistory.slice(-100),
+        contextFiles: State.contextFiles, currentBranch: State.currentBranch
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) { console.warn('[Storage] Save failed:', e); }
+  },
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (Date.now() - data.ts > EXPIRY_DAYS * 24 * 60 * 60 * 1000) { this.clear(); return false; }
+      State.provider = data.provider || 'gemini'; State.aiModel = data.aiModel || '';
+      State.apiKey = data.apiKey || ''; State.githubToken = data.githubToken || '';
+      State.githubUser = data.githubUser || ''; State.githubRepo = data.githubRepo || '';
+      State.chatHistory = data.chatHistory || []; State.contextFiles = data.contextFiles || [];
+      State.currentBranch = data.currentBranch || '';
+      return true;
+    } catch (e) { return false; }
+  },
+  clear() { localStorage.removeItem(STORAGE_KEY); },
+  getExpiryInfo() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      const elapsed = Date.now() - data.ts;
+      const remaining = EXPIRY_DAYS * 24 * 60 * 60 * 1000 - elapsed;
+      const days = Math.floor(remaining / (24*60*60*1000));
+      const hours = Math.floor((remaining % (24*60*60*1000)) / (60*60*1000));
+      return { days, hours, warning: days < 1 };
+    } catch { return null; }
+  }
+};
+
+// ============================================================
+// ===== AI PROVIDER =====
+// ============================================================
+const AI = {
+  buildSystemPrompt() {
+    const treeStr = State.repoTree.length > 0 ? 'Repository structure:\n' + AI.treeToString(State.repoTree, '') : 'No repository connected yet.';
+    
+    // ✅ EXPLICIT: Tell AI that contextFiles are OPERATION TARGETS, not just references
+    let ctxStr = '';
+    if (State.contextFiles.length > 0) {
+      ctxStr = `\n⚠️ USER_MARKED_FILES (TARGET FOR OPERATIONS):\n` + 
+        State.contextFiles.map(f => `  - 🎯 ${f}`).join('\n') +
+        `\n→ CRITICAL: If user says "delete marked files", "operate on selected", or "process context", use EXACTLY these paths.`;
+    }
+    
+    const branchStr = State.currentBranch ? `\nActive branch: ${State.currentBranch}` : '';
+    const repoStr = (State.githubUser && State.githubRepo) ? `\nRepository: ${State.githubUser}/${State.githubRepo}` : '';
+    
+    return `You are GitMoire, an AI-powered GitHub workspace assistant. Help users manage their GitHub repositories through natural language.
+${repoStr}${branchStr}
+${treeStr}
+${ctxStr}
+CAPABILITIES: Read, create, update, delete files; create branches.
+IMPORTANT RULES:
+1. NEVER auto-execute operations. Always show a preview first.
+2. For file operations, generate a structured operation plan.
+3. Use EXACT JSON format wrapped in markers:
+---OPERATION_PLAN---
+{"description":"...","operations":[{"op":"create|update|delete|read|create_branch","path":"full/path.ext","content":"..."}],"commitMessage":"..."}
+---END_PLAN---
+4. After showing the plan, add note: "Type /exec to proceed, /cancel to abort."
+5. If operating on USER_MARKED_FILES, generate one operation per file. Do not invent paths.
+6. Be concise. Respond in the user's language. Suggest conventional commit messages.
+
+EXAMPLE:
+User: "Delete the marked files"
+AI: ---OPERATION_PLAN---
+{"description":"Delete 2 selected files","operations":[{"op":"delete","path":"src/old.js"},{"op":"delete","path":"docs/x.md"}],"commitMessage":"chore: remove deprecated files"}
+---END_PLAN---
+Type /exec to proceed, /cancel to abort.`;
+  },
+  
+  treeToString(nodes, indent) {
+    let str = '';
+    for (const node of nodes) {
+      if (node.type === 'tree') { str += `${indent}${node.name}/\n`; if (node.children) str += AI.treeToString(node.children, indent + '  '); }
+      else str += `${indent}${node.name}\n`;
+    }
+    return str;
+  },
+  
+  async generateResponse(userMessage) {
+    if (!State.apiKey) throw new Error('No API key configured. Please go to Settings.');
+    State.messages.push({ role: 'user', content: userMessage });
+    const systemPrompt = AI.buildSystemPrompt();
+    if (State.provider === 'gemini') return await AI.callGemini(systemPrompt, State.messages);
+    else if (State.provider === 'groq') return await AI.callGroq(systemPrompt, State.messages);
+    throw new Error('Unknown AI provider: ' + State.provider);
+  },
+  
+  async callGemini(systemPrompt, messages) {
+    const model = State.aiModel || 'gemini-2.0-flash';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    const contents = messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
+    const body = { systemInstruction: { parts: [{ text: systemPrompt }] }, contents, generationConfig: { temperature: 0.7, maxOutputTokens: 4096 } };
+    Terminal.log('info', `[Gemini] Calling ${model}...`);
+    
+    // ✅ Use header instead of URL param for API key (more secure)
+    const res = await fetch(url, { 
+      method: 'POST', 
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': State.apiKey }, 
+      body: JSON.stringify(body) 
+    });
+    
+    if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(`Gemini API error: ${err.error?.message || `HTTP ${res.status}`}`); }
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!text) throw new Error('Empty response from Gemini');
+    State.messages.push({ role: 'assistant', content: text });
+    return text;
+  },
+  
+  async callGroq(systemPrompt, messages) {
+    const model = State.aiModel || 'llama-3.3-70b-versatile';
+    const url = 'https://api.groq.com/openai/v1/chat/completions';
+    const msgs = [{ role: 'system', content: systemPrompt }, ...messages];
+    Terminal.log('info', `[Groq] Calling ${model}...`);
+    const res = await fetch(url, { method: 'POST', headers: { 'Authorization': `Bearer ${State.apiKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages: msgs, temperature: 0.7, max_tokens: 4096 }) });
+    if (!res.ok) { const err = await res.json().catch(() => ({})); throw new Error(`Groq API error: ${err.error?.message || `HTTP ${res.status}`}`); }
+    const data = await res.json();
+    const text = data.choices?.[0]?.message?.content || '';
+    if (!text) throw new Error('Empty response from Groq');
+    State.messages.push({ role: 'assistant', content: text });
+    return text;
+  }
+};
+
+// ============================================================
+// ===== GITHUB API =====
+// ============================================================
+const GitHub = {
+  baseUrl: 'https://api.github.com',
+  headers() { return { 'Authorization': `token ${State.githubToken}`, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }; },
+  
+  async request(method, path, body) {
+    const url = `${this.baseUrl}${path}`;
+    Terminal.log('exec', `${method} ${path}`);
+    const res = await fetch(url, { method, headers: { ...this.headers(), 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { const msg = data.message || `HTTP ${res.status}`; Terminal.log('err', `Error: ${msg}`); throw new Error(`GitHub API: ${msg}`); }
+    Terminal.log('ok', `Response: ${res.status}`);
+    return data;
+  },
+  
+  async getRepo() { return this.request('GET', `/repos/${State.githubUser}/${State.githubRepo}`); },
+  async getBranches() { const data = await this.request('GET', `/repos/${State.githubUser}/${State.githubRepo}/branches?per_page=50`); return data.map(b => b.name); },
+  async getTree(branch) { const data = await this.request('GET', `/repos/${State.githubUser}/${State.githubRepo}/git/trees/${branch}?recursive=1`); return data.tree || []; },
+  async getFileContent(path, branch) { const ref = branch || State.currentBranch; return this.request('GET', `/repos/${State.githubUser}/${State.githubRepo}/contents/${path}?ref=${ref}`); },
+  
+  async createOrUpdateFile(path, content, message, sha, branch) {
+    // ✅ Use safe base64Encode with TextEncoder
+    const body = { message, content: base64Encode(content), branch: branch || State.currentBranch };
+    if (sha) body.sha = sha;
+    return this.request('PUT', `/repos/${State.githubUser}/${State.githubRepo}/contents/${path}`, body);
+  },
+  
+  async deleteFile(path, message, sha, branch) { const body = { message, sha, branch: branch || State.currentBranch }; return this.request('DELETE', `/repos/${State.githubUser}/${State.githubRepo}/contents/${path}`, body); },
+  
+  async createBranch(name, fromBranch) { const ref = await this.request('GET', `/repos/${State.githubUser}/${State.githubRepo}/git/ref/heads/${fromBranch || State.currentBranch}`); return this.request('POST', `/repos/${State.githubUser}/${State.githubRepo}/git/refs`, { ref: `refs/heads/${name}`, sha: ref.object.sha }); },
+  
+  buildTree(flatTree) {
+    const root = [], map = {};
+    const sorted = [...flatTree].sort((a,b) => a.type !== b.type ? (a.type === 'tree' ? -1 : 1) : a.path.localeCompare(b.path));
+    for (const item of sorted) {
+      const parts = item.path.split('/'), name = parts[parts.length-1];
+      const node = { name, path: item.path, type: item.type === 'tree' ? 'tree' : 'blob', sha: item.sha, children: [] };
+      if (parts.length === 1) root.push(node);
+      else { const parentPath = parts.slice(0,-1).join('/'); if (!map[parentPath]) map[parentPath] = { children: [] }; map[parentPath].children.push(node); }
+      map[item.path] = node;
+    }
+    return root;
+  }
+};
+
+// ============================================================
+// ===== COMMAND PARSER (WITH VALIDATION) =====
+// ============================================================
+const CommandParser = {
+  parseOperationPlan(aiText) { 
+    const m = aiText.match(/---OPERATION_PLAN---\s*([\s\S]*?)\s*---END_PLAN---/); 
+    if (!m) return null; 
+    try { 
+      const plan = JSON.parse(m[1].trim());
+      // ✅ Validate plan structure
+      if (!plan || !Array.isArray(plan.operations)) return null;
+      for (const op of plan.operations) {
+        if (!op || typeof op.op !== 'string') return null;
+        if (op.op !== 'create_branch' && !op.path) return null;
+      }
+      return plan; 
+    } catch(e) { 
+      Terminal.log('err', `Parse error: ${e.message}`);
+      return null; 
+    } 
+  },
+  stripPlan(text) { return text.replace(/---OPERATION_PLAN---[\s\S]*?---END_PLAN---/g, '').trim(); },
+  getOpBadge(op) { 
+    if (!op) return 'read';
+    const map = { create:'create', update:'update', delete:'delete', create_branch:'branch', read:'read' }; 
+    return map[op] || 'read'; 
+  },
+  // ✅ Defensive: prevent toUpperCase on undefined
+  getOpLabel(op) { 
+    if (!op || typeof op !== 'string') return '? UNKNOWN';
+    const map = { create:'+ CREATE', update:'~ UPDATE', delete:'✕ DELETE', create_branch:'⎇ BRANCH', read:'▸ READ' }; 
+    return map[op] || op.toUpperCase(); 
+  }
+};
+
+// ============================================================
+// ===== EXECUTOR (WITH PER-OP ERROR HANDLING) =====
+// ============================================================
+const Executor = {
+  async execute(plan, commitMsg) {
+    const results = []; const ops = plan.operations || [];
+    Terminal.log('exec', `Executing ${ops.length} operation(s)...`);
+    for (const op of ops) { 
+      try {
+        const result = await Executor.runOp(op, commitMsg || plan.commitMessage || 'chore: update via GitMoire'); 
+        results.push({ op, success: true, result }); 
+        Terminal.log('ok', `✓ ${op.op} ${op.path || op.name || ''}`); 
+      } catch (e) {
+        results.push({ op, success: false, error: e.message });
+        Terminal.log('err', `✗ ${op.op} ${op.path || op.name || ''}: ${e.message}`);
+      }
+    }
+    await syncRepo(true);
+    return results;
+  },
+  
+  async runOp(op, commitMsg) {
+    if (!State.githubToken) throw new Error('GitHub token not configured');
+    if (!State.githubUser || !State.githubRepo) throw new Error('Repository not configured');
+    
+    switch(op.op) {
+      case 'read': { 
+        const data = await GitHub.getFileContent(op.path); 
+        const content = data.content ? base64Decode(data.content) : '';
+        return { content, sha: data.sha }; 
+      }
+case 'create': { 
+  let existingFile = null;
+  try { 
+    existingFile = await GitHub.getFileContent(op.path); 
+  } catch (e) { 
+    const msg = e.message.toLowerCase();
+    const isNotFound = msg.includes('404') || msg.includes('not found');
+    if (!isNotFound) {
+      // Only throw if it's a different error (network, auth, etc.)
+      throw new Error(`Failed to check if file exists: ${e.message}`); 
+    }
+    Terminal.log('info', `✓ File doesn't exist (expected for create): ${op.path}`);
+  }
+  if (existingFile) {
+    throw new Error(`File already exists: ${op.path}. Use update operation instead.`);
+  }
+  return await GitHub.createOrUpdateFile(op.path, op.content||'', commitMsg); 
+}
+      case 'update': { 
+        let sha = null;
+        try { const ex = await GitHub.getFileContent(op.path); sha = ex.sha; } 
+        catch (e) { if (e.message.includes('404') || e.message.includes('not found')) throw new Error(`File does not exist: ${op.path}. Use create operation instead.`); throw e; }
+        if (!sha) throw new Error(`Could not retrieve SHA for file: ${op.path}`);
+        return await GitHub.createOrUpdateFile(op.path, op.content||'', commitMsg, sha); 
+      }
+      case 'delete': { 
+        const ex = await GitHub.getFileContent(op.path); 
+        if (!ex.sha) throw new Error(`Could not retrieve SHA for deletion: ${op.path}`);
+        return await GitHub.deleteFile(op.path, commitMsg, ex.sha); 
+      }
+      case 'create_branch': {
+        if (!op.name || op.name.trim() === '') throw new Error('Branch name cannot be empty');
+        if (!isValidBranchName(op.name)) throw new Error(`Invalid branch name: ${op.name}`);
+        return await GitHub.createBranch(op.name, op.from || State.currentBranch);
+      }
+      default: throw new Error(`Unknown operation: ${op.op}`);
+    }
+  }
+};
+
+// ============================================================
+// ===== TERMINAL (WITH SMART AUTO-SCROLL) =====
+// ============================================================
+const Terminal = {
+  shouldAutoScroll: true,
+  log(level, msg) {
+    const el = document.getElementById('terminal-output');
+    const time = new Date().toLocaleTimeString('en', { hour12: false });
+    const prefix = { info:'ℹ', ok:'✓', err:'✗', warn:'⚠', exec:'▸' }[level] || '·';
+    const line = document.createElement('div'); line.className = 'log-line';
+    line.innerHTML = `<span class="log-time">${time}</span><span class="log-prefix ${level}">${prefix}</span><span class="log-msg">${escapeHtml(msg)}</span>`;
+    
+    const wasAtBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 50;
+    el.appendChild(line); 
+    if (wasAtBottom || Terminal.shouldAutoScroll) el.scrollTop = el.scrollHeight;
+    if (level === 'err' && !State.terminalOpen) toggleTerminal(true);
+  },
+  clear() { document.getElementById('terminal-output').innerHTML = ''; }
+};
+
+// Smart scroll: stop auto-scroll if user scrolls up
+document.getElementById('terminal-output')?.addEventListener('scroll', () => {
+  const el = document.getElementById('terminal-output');
+  Terminal.shouldAutoScroll = el.scrollHeight - el.scrollTop - el.clientHeight < 50;
+});
+
+// ============================================================
+// ===== UI (WITH SAFE EVENT DELEGATION) =====
+// ============================================================
+const UI = {
+  toast(title, msg, type='info', duration=4000) {
+    const icons = { success:'✓', error:'✗', warning:'⚠', info:'ℹ' };
+    const container = document.getElementById('toast-container');
+    const el = document.createElement('div'); el.className = `toast ${type}`;
+    el.innerHTML = `<span class="toast-icon">${icons[type]||'ℹ'}</span><div class="toast-body"><div class="toast-title">${escapeHtml(title)}</div>${msg?`<div class="toast-msg">${escapeHtml(msg)}</div>`:''}</div>`;
+    container.appendChild(el);
+    setTimeout(() => { el.classList.add('removing'); setTimeout(() => el.remove(), 300); }, duration);
+  },
+  
+  updateStatus(connected, text) {
+    State.connected = connected;
+    document.getElementById('status-dot').className = `status-dot ${connected?'connected':''}`;
+    document.getElementById('status-text').textContent = text;
+    if (State.githubUser && State.githubRepo) {
+      document.getElementById('repo-pill-text').textContent = `${State.githubUser}/${State.githubRepo}`;
+      document.getElementById('repo-pill-icon').textContent = '📦';
+    }
+  },
+  
+  renderTree(nodes, container) {
+    container.innerHTML = '';
+    if (!nodes || nodes.length === 0) { container.innerHTML = '<div class="tree-empty">Empty repository</div>'; return; }
+    UI._renderNodes(nodes, container);
+  },
+  
+  _renderNodes(nodes, container) {
+    for (const node of nodes) {
+      const wrapper = document.createElement('div'); wrapper.className = 'tree-node';
+      const item = document.createElement('div'); item.className = `tree-item ${node.type==='tree'?'folder':'file'}`;
+      item.dataset.path = node.path; item.dataset.type = node.type;
+      const icon = node.type==='tree'?'📁':getFileIcon(node.name);
+      item.innerHTML = `<span class="tree-icon">${icon}</span>${escapeHtml(node.name)}`;
+      
+      if (node.type === 'tree') {
+        const children = document.createElement('div'); children.className = 'tree-children hidden';
+        let expanded = false;
+        item.addEventListener('click', (e) => { e.stopPropagation(); expanded=!expanded; children.classList.toggle('hidden',!expanded); item.querySelector('.tree-icon').textContent = expanded?'📂':'📁'; });
+        wrapper.appendChild(item);
+        if (node.children && node.children.length > 0) { UI._renderNodes(node.children, children); wrapper.appendChild(children); }
+      } else {
+        item.addEventListener('click', (e) => { e.stopPropagation(); const p = node.path; const idx = State.contextFiles.indexOf(p); if (idx===-1) { State.contextFiles.push(p); item.classList.add('selected'); } else { State.contextFiles.splice(idx,1); item.classList.remove('selected'); } UI.renderContextFiles(); UI.renderInputContextTags(); Storage.save(); });
+        if (State.contextFiles.includes(node.path)) item.classList.add('selected');
+        wrapper.appendChild(item);
+      }
+      container.appendChild(wrapper);
+    }
+  },
+  
+  // ✅ FIXED: Safe event delegation to prevent XSS from filenames with quotes
+  renderContextFiles() {
+    const el = document.getElementById('context-files');
+    if (State.contextFiles.length===0) { el.innerHTML = '<div class="tree-empty" style="padding:8px 0;">No files selected</div>'; return; }
+    
+    el.innerHTML = State.contextFiles.map(f => 
+      `<div class="ctx-file" data-path="${encodeURIComponent(f)}">
+        <span>${getFileIcon(f)}</span>
+        <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(f)}</span>
+        <span class="ctx-remove" title="Remove from selection">✕</span>
+      </div>`
+    ).join('');
+    
+    // Bind events separately (safe from XSS)
+    el.querySelectorAll('.ctx-remove').forEach(btn => {
+      btn.onclick = (e) => {
+        const path = decodeURIComponent(e.target.closest('.ctx-file').dataset.path);
+        removeContext(path);
+      };
+    });
+  },
+  
+  renderInputContextTags() {
+    const el = document.getElementById('input-context-tags');
+    if (State.contextFiles.length===0) { el.innerHTML = ''; return; }
+    el.innerHTML = State.contextFiles.map(f => `<div class="ctx-tag">${getFileIcon(f)} ${escapeHtml(f.split('/').pop())}</div>`).join('');
+  },
+  
+  renderChangedFiles() {
+    const el = document.getElementById('changed-files');
+    if (State.changedFiles.length===0) { el.innerHTML = '<div class="tree-empty" style="padding:8px 0;">No changes</div>'; return; }
+    el.innerHTML = State.changedFiles.map(f => `<div class="changed-file"><span class="cf-badge ${f.status}">${f.status}</span><span style="font-size:11px;color:var(--text-1);overflow:hidden;text-overflow:ellipsis;">${escapeHtml(f.path)}</span></div>`).join('');
+  },
+  
+  renderBranches() {
+    const sel = document.getElementById('branch-select');
+    sel.innerHTML = State.branches.map(b => `<option value="${escapeHtml(b)}" ${b===State.currentBranch?'selected':''}>${escapeHtml(b)}</option>`).join('');
+  },
+  
+  updateExpiryBadge() {
+    const info = Storage.getExpiryInfo(); const badge = document.getElementById('expiry-badge');
+    if (!info || !State.apiKey) { badge.style.display = 'none'; return; }
+    badge.style.display = 'flex'; badge.className = `expiry-badge${info.warning?' warning':''}`;
+    badge.innerHTML = `${info.warning?'⚠':'🔒'} Session expires in ${info.days}d ${info.hours}h`;
+  }
+};
+
+// ============================================================
+// ===== CHAT FUNCTIONS =====
+// ============================================================
+function addMessage(role, content, extra={}) {
+  const chatArea = document.getElementById('chat-area');
+  const welcome = document.getElementById('welcome'); if (welcome) welcome.remove();
+  const msg = document.createElement('div'); msg.className = 'msg'; msg.id = extra.id || '';
+  const avatarIcon = role==='user'?'👤':role==='ai'?'✦':'⚙';
+  const avatarClass = role==='user'?'user':role==='ai'?'ai':'system';
+  const label = role==='user'?'You':role==='ai'?'GitMoire AI':'System';
+  msg.innerHTML = `<div class="msg-meta"><div class="msg-avatar ${avatarClass}">${avatarIcon}</div><span>${label}</span><span style="color:var(--text-3)">${new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit'})}</span></div><div class="msg-body ${avatarClass}" id="${extra.bodyId||''}">${extra.raw?content:renderMarkdown(content)}</div>`;
+  chatArea.appendChild(msg); chatArea.scrollTop = chatArea.scrollHeight; return msg;
+}
+
+function addTypingIndicator() {
+  const chatArea = document.getElementById('chat-area');
+  const msg = document.createElement('div'); msg.className = 'msg'; msg.id = 'typing-indicator';
+  msg.innerHTML = `<div class="msg-meta"><div class="msg-avatar ai">✦</div><span>GitMoire AI</span><span style="color:var(--text-3)">typing…</span></div><div class="msg-body ai"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  chatArea.appendChild(msg); chatArea.scrollTop = chatArea.scrollHeight; return msg;
+}
+
+function removeTypingIndicator() { const el = document.getElementById('typing-indicator'); if (el) el.remove(); }
+
+function addOperationPreview(plan, msgEl) {
+  const ops = plan.operations || []; const bodyEl = msgEl.querySelector('.msg-body');
+  const preview = document.createElement('div'); preview.className = 'op-preview';
+  preview.innerHTML = `<div class="op-preview-header">⚡ Operation Plan — ${escapeHtml(plan.description || 'Pending operations')}</div><div class="op-list">${ops.map(op => `<div class="op-item"><span class="op-badge ${CommandParser.getOpBadge(op.op)}">${CommandParser.getOpLabel(op.op)}</span><span>${escapeHtml(op.path||op.name||'')}</span>${op.content?`<span style="color:var(--text-3);font-size:10px;">(${op.content.length} chars)</span>`:''}</div>`).join('')}</div>${plan.commitMessage?`<div style="padding:6px 12px;border-top:1px solid var(--border);"><div class="commit-label">Suggested commit</div><div class="commit-suggestion">${escapeHtml(plan.commitMessage)}</div></div>`:''}<div class="op-actions"><button class="btn-execute" id="exec-btn" onclick="executeOperation()">▶ Execute</button><button class="btn-cancel" onclick="cancelOperation()">✕ Cancel</button></div>`;
+  bodyEl.appendChild(preview);
+}
+
+async function handleSend() {
+  const input = document.getElementById('chat-input'); const text = input.value.trim();
+  if (!text || State.isThinking) return;
+  
+  if (text === '/exec' || text === '/eksekusi') { input.value=''; autoResizeInput(input); if (State.pendingOperation) await executeOperation(); else UI.toast('No pending operation','','warning'); return; }
+  if (text === '/cancel') { input.value=''; autoResizeInput(input); cancelOperation(); return; }
+  if (text === '/clear') { input.value=''; autoResizeInput(input); clearChat(); return; }
+  if (text === '/commit-staged') {
+    input.value=''; autoResizeInput(input);
+    if (State.stagedFiles.length===0) { addMessage('system','⚠️ No staged files to commit.'); return; }
+    State.commitStagedRequested = true;
+    const plan = createStagedOperationPlan(); State.pendingOperation = plan;
+    const msgEl = addMessage('ai', `📦 **Staged Files Commit Plan**\n\nI have prepared a plan to commit all ${State.stagedFiles.length} staged files.`);
+    addOperationPreview(plan, msgEl);
+    State.chatHistory.push({ role:'ai', content:'Staged files commit plan generated.', ts:Date.now() });
+    Storage.save(); return;
+  }
+  if (text === '/minify-marked' || text === '/minify') {
+    input.value = ''; autoResizeInput(input);
+    Minifier.minifyMarkedFiles();
+    return;
+  }
+  
+  input.value=''; autoResizeInput(input);
+  addMessage('user', text); State.chatHistory.push({ role:'user', content:text, ts:Date.now() });
+  
+  if (!State.apiKey) { addMessage('ai','⚠️ **No AI API key configured.**\n\nPlease go to **Settings** → **AI Provider** and add your API key.'); return; }
+  
+  State.isThinking = true; document.getElementById('send-btn').disabled = true;
+  const typingEl = addTypingIndicator();
+  
+  try {
+    Terminal.log('info', `User: ${text.slice(0,80)}${text.length>80?'...':''}`);
+    const response = await AI.generateResponse(text); removeTypingIndicator();
+    const plan = CommandParser.parseOperationPlan(response);
+    const cleanText = CommandParser.stripPlan(response);
+    const msgEl = addMessage('ai', cleanText || '');
+    State.chatHistory.push({ role:'ai', content:cleanText, ts:Date.now() });
+    
+    if (plan) { 
+      State.pendingOperation = plan; 
+      addOperationPreview(plan, msgEl); 
+      Terminal.log('info', `Operation plan received: ${plan.operations?.length||0} operation(s)`); 
+    } else if (response.includes('---OPERATION_PLAN---')) {
+      // ✅ Feedback if AI sent malformed plan
+      addMessage('system', '⚠️ AI returned an invalid operation plan. Please rephrase or use standard phrasing like "Create file X with content Y".');
+      Terminal.log('warn', 'AI returned malformed operation plan');
+    }
+  } catch(e) { removeTypingIndicator(); addMessage('ai', `❌ **Error:** ${e.message}`); Terminal.log('err', e.message); UI.toast('AI Error', e.message, 'error'); }
+  finally { State.isThinking = false; document.getElementById('send-btn').disabled = false; }
+  Storage.save();
+}
+
+async function executeOperation() {
+  if (!State.pendingOperation) return;
+  if (!State.githubToken) { UI.toast('No GitHub token','Please configure your GitHub token in Settings.','error'); return; }
+  
+  const plan = State.pendingOperation; State.pendingOperation = null;
+  const execBtn = document.getElementById('exec-btn'); if (execBtn) { execBtn.disabled = true; execBtn.textContent = '⟳ Executing...'; }
+  addMessage('system', `⚡ Executing ${plan.operations?.length||0} operation(s)...`);
+  Terminal.log('exec','Starting execution...');
+  
+  try {
+    const results = await Executor.execute(plan, plan.commitMessage);
+    const successCount = results.filter(r => r.success).length;
+    let summary = `✅ **Execution complete!** ${successCount}/${results.length} operation(s) succeeded.\n\n`;
+    
+    for (const r of results) {
+      if (r.success) { 
+        summary += `- ✓ **${r.op.op}** \`${r.op.path||r.op.name||''}\`\n`; 
+        if (r.op.op==='read' && r.result?.content) { 
+          const preview = r.result.content.slice(0,300); 
+          summary += `\n\`\`\`\n${preview}${r.result.content.length>300?'\n...(truncated)':''}\n\`\`\`\n`; 
+        } 
+      } else summary += `- ✗ **${r.op.op}** \`${r.op.path||r.op.name||''}\` — ${r.error}\n`;
+    }
+    
+    addMessage('ai', summary); State.chatHistory.push({ role:'ai', content:summary, ts:Date.now() });
+    UI.toast('Execution complete', `${successCount} operation(s) succeeded`, 'success');
+    Terminal.log('ok','Execution complete');
+    
+    for (const r of results) { 
+      if (!r.success) continue; 
+      if (['create','update'].includes(r.op.op)) { 
+        const existing = State.changedFiles.find(c=>c.path===r.op.path); 
+        if (existing) existing.status='M'; 
+        else State.changedFiles.push({ path:r.op.path, status:r.op.op==='create'?'A':'M' }); 
+      } else if (r.op.op==='delete') State.changedFiles.push({ path:r.op.path, status:'D' }); 
+    }
+    UI.renderChangedFiles();
+    
+    if (State.commitStagedRequested) {
+      State.commitStagedRequested = false;
+      if (State.stagedFiles.length > 0) {
+        setTimeout(() => {
+          if (confirm('✅ Commit successful! Do you want to remove the staged files from local storage?')) {
+            State.stagedFiles = []; renderStagedFiles(); UI.toast('Staged files cleared','Local staged files have been removed.','success');
+          } else { UI.toast('Staged files kept','You can manually remove them later.','info'); }
+        }, 300);
+      }
+    }
+  } catch(e) { addMessage('ai', `❌ **Execution failed:** ${e.message}\n\nCheck the logs for details.`); UI.toast('Execution failed', e.message, 'error'); Terminal.log('err','Execution failed: '+e.message); }
+  Storage.save();
+}
+
+function cancelOperation() { if (State.pendingOperation) { State.pendingOperation = null; addMessage('system','✕ Operation cancelled.'); const execBtn = document.getElementById('exec-btn'); if (execBtn) { execBtn.disabled = true; execBtn.textContent = 'Cancelled'; } UI.toast('Operation cancelled','','info'); } }
+function quickPrompt(text) { document.getElementById('chat-input').value = text; handleSend(); }
+
+function clearChat() { 
+  const chatArea = document.getElementById('chat-area'); 
+  chatArea.innerHTML = ''; 
+  State.chatHistory = []; State.messages = []; State.pendingOperation = null; 
+  const welcome = document.createElement('div'); 
+  welcome.id='welcome'; 
+  welcome.innerHTML = `<div class="welcome-icon">✦</div><div class="welcome-title">Chat cleared</div><div class="welcome-sub">Start a new conversation with GitMoire AI.</div><div class="welcome-actions"><div class="suggestion-chip" onclick="showNewFileModal()" style="border-color:var(--green);color:var(--green);">＋ Stage New File</div></div>`; 
+  chatArea.appendChild(welcome); 
+  Storage.save(); 
+}
+
+// ============================================================
+// ===== REPO OPERATIONS (WITH SYNC LOCK) =====
+// ============================================================
+async function syncRepo(silent=false) {
+  if (State.syncInProgress) { Terminal.log('warn', 'Sync already in progress, skipping...'); return; }
+  if (!State.githubToken || !State.githubUser || !State.githubRepo) { if (!silent) { UI.toast('Not configured','Please set up your GitHub token and repository in Settings.','warning'); showSettings('repo'); } return; }
+  
+  State.syncInProgress = true;
+  if (!silent) UI.toast('Syncing',`Fetching ${State.githubUser}/${State.githubRepo}...`,'info',2000);
+  Terminal.log('info',`Syncing repo: ${State.githubUser}/${State.githubRepo}`);
+  
+  try {
+    const repo = await GitHub.getRepo(); const defaultBranch = repo.default_branch;
+    const branches = await GitHub.getBranches(); State.branches = branches;
+    if (!State.currentBranch || !branches.includes(State.currentBranch)) State.currentBranch = defaultBranch;
+    UI.renderBranches();
+    const flatTree = await GitHub.getTree(State.currentBranch); State.repoTree = GitHub.buildTree(flatTree);
+    UI.renderTree(State.repoTree, document.getElementById('file-tree'));
+    UI.updateStatus(true, `${State.githubUser}/${State.githubRepo}`);
+    document.getElementById('repo-pill-text').textContent = `${State.githubUser}/${State.githubRepo}`;
+    document.getElementById('repo-pill-icon').textContent = '📦';
+    if (!silent) UI.toast('Synced',`Repository loaded — ${flatTree.filter(n=>n.type!=='tree').length} files`,'success');
+    Terminal.log('ok',`Tree loaded: ${flatTree.length} nodes`);
+    Storage.save();
+  } catch(e) { UI.updateStatus(false,'Error'); Terminal.log('err',e.message); if (!silent) UI.toast('Sync failed',e.message,'error'); }
+  finally { State.syncInProgress = false; }
+}
+
+async function changeBranch(branch) { if (!branch || branch===State.currentBranch) return; State.currentBranch = branch; Terminal.log('info',`Switching to branch: ${branch}`); await syncRepo(true); UI.toast('Branch changed',`Now on ${branch}`,'success',2000); Storage.save(); }
+function collapseAll() { document.querySelectorAll('.tree-children').forEach(el=>el.classList.add('hidden')); document.querySelectorAll('.tree-item.folder .tree-icon').forEach(el=>el.textContent='📁'); }
+
+function removeContext(path) { 
+  State.contextFiles = State.contextFiles.filter(f=>f!==path); 
+  UI.renderContextFiles(); UI.renderInputContextTags(); 
+  document.querySelectorAll('.tree-item').forEach(el=>{ if(el.dataset.path===path) el.classList.remove('selected'); }); 
+  Storage.save(); 
+}
+
+function clearContext() { 
+  State.contextFiles = []; 
+  UI.renderContextFiles(); UI.renderInputContextTags(); 
+  document.querySelectorAll('.tree-item.selected').forEach(el=>el.classList.remove('selected')); 
+  Storage.save(); 
+}
+
+// ============================================================
+// ===== STAGED FILES =====
+// ============================================================
+function renderStagedFiles() {
+  const container = document.getElementById('staged-files');
+  const commitBtn = document.getElementById('commit-staged-btn');
+  const welcomeBtn = document.getElementById('welcome-commit-staged');
+  
+  if (State.stagedFiles.length === 0) {
+    container.innerHTML = '<div class="tree-empty" style="padding:8px 0;">No staged files</div>';
+    if (commitBtn) commitBtn.disabled = true; if (welcomeBtn) welcomeBtn.style.display = 'none';
+  } else {
+    container.innerHTML = State.stagedFiles.map((f,i) => `<div class="staged-file-row"><span>📄</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(f.name)}</span><span class="remove-staged" data-index="${i}" title="Remove">✕</span></div>`).join('');
+    if (commitBtn) commitBtn.disabled = false; if (welcomeBtn) welcomeBtn.style.display = 'inline-flex';
+    
+    // Safe event binding
+    container.querySelectorAll('.remove-staged').forEach(btn => {
+      btn.onclick = (e) => removeStagedFile(parseInt(e.target.dataset.index, 10));
+    });
+  }
+}
+function removeStagedFile(index) { State.stagedFiles.splice(index,1); renderStagedFiles(); UI.toast('Staged file removed','','info'); }
+function commitStagedFiles() { if (State.stagedFiles.length===0) { UI.toast('No staged files','Please stage some files first.','warning'); return; } document.getElementById('chat-input').value = '/commit-staged'; handleSend(); }
+function createStagedOperationPlan() {
+  const ops = State.stagedFiles.map(f => ({ op:'create', path:f.name, content:f.content }));
+  const fileList = State.stagedFiles.map(f=>f.name).join(', ');
+  return { description:`Commit ${State.stagedFiles.length} staged file(s): ${fileList}`, operations:ops, commitMessage:`chore: commit staged files (${fileList})` };
+}
+
+// ============================================================
+// ===== IMPORT FROM FORGEEDIT =====
+// ============================================================
+function importFromForgeEdit() {
+  try {
+    const raw = localStorage.getItem('ForgeEdit_To_GitMoire');
+    if (!raw) return false;
+
+    const bridge = JSON.parse(raw);
+    if (!bridge || typeof bridge !== 'object' || !Array.isArray(bridge.files)) return false;
+
+    const repository = typeof bridge.repository === 'string' ? bridge.repository.trim() : '';
+    const targetFolder = normalizeTargetFolder(bridge.targetFolder);
+
+    let imported = 0;
+
+    bridge.files.forEach(file => {
+      if (!file?.name || typeof file.content !== 'string') return;
+
+      const finalName = targetFolder ? `${targetFolder}/${file.name}` : file.name;
+
+      const exists = State.stagedFiles.some(f => f.name === finalName);
+      if (!exists) {
+        State.stagedFiles.push({
+          name: finalName,
+          content: file.content
+        });
+        imported++;
+      }
+    });
+
+    localStorage.removeItem('ForgeEdit_To_GitMoire');
+
+    if (imported > 0) {
+      renderStagedFiles();
+      UI.toast(
+        'Files Imported',
+        `${imported} file(s) imported from ForgeEdit${repository ? ` for ${repository}` : ''}.`,
+        'success'
+      );
+    }
+
+    return imported > 0;
+  } catch (err) {
+    console.error('[ForgeEdit Import]', err);
+    return false;
+  }
+}
+
+function normalizeTargetFolder(path) {
+  return String(path || '')
+    .trim()
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '');
+}
+  
+// ============================================================
+// ===== NEW FILE MODAL =====
+// ============================================================
+function getFolderPaths(tree=null) {
+  if (!tree) tree = State.repoTree;
+  const folders = [''];
+  function walk(nodes, prefix) { for (const node of nodes) { if (node.type==='tree') { const path = prefix?`${prefix}/${node.name}`:node.name; folders.push(path); if (node.children && node.children.length>0) walk(node.children, path); } } }
+  walk(tree, ''); return folders;
+}
+
+function showNewFileModal() {
+  State.newFileTab = 'upload'; State.uploadedFileData = null;
+  const existing = document.getElementById('newfile-overlay'); if (existing) existing.remove();
+  const folders = getFolderPaths();
+  const folderOptions = folders.map(f => `<option value="${escapeHtml(f)}" ${f===''?'selected':''}>${f===''?'📁 / (root)':'📁 '+escapeHtml(f)}</option>`).join('');
+  
+  const overlay = document.createElement('div'); overlay.className = 'modal-overlay'; overlay.id = 'newfile-overlay';
+  overlay.innerHTML = `
+    <div class="modal" style="max-width:620px;">
+      <div class="modal-header"><div class="modal-title">📄 Create / Upload File</div><button class="modal-close" onclick="closeNewFileModal()">✕</button></div>
+      <div class="modal-body" style="padding:16px 20px;">
+        <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <div class="form-group" style="flex:1;min-width:160px;margin-bottom:0;"><label class="form-label">Target Folder</label><select class="form-input form-select" id="nf-folder">${folderOptions}</select></div>
+          <div class="form-group" style="flex:1.5;min-width:200px;margin-bottom:0;"><label class="form-label">File Name</label><input class="form-input" id="nf-filename" placeholder="e.g. config/settings.json" /><div class="form-hint">Include subfolder in the name, or use the dropdown above.</div></div>
+        </div>
+        <div class="tab-nav">
+          <button class="tab-btn active" id="tab-btn-upload" onclick="switchNewFileTab('upload')">📤 Upload File</button>
+          <button class="tab-btn" id="tab-btn-paste" onclick="switchNewFileTab('paste')">📋 Paste Content</button>
+        </div>
+        <div class="tab-panel active" id="tab-panel-upload">
+          <div class="drop-zone" id="drop-zone" onclick="document.getElementById('nf-file-input').click()"><div class="drop-zone-icon">📂</div><div class="drop-zone-text">Click to browse or drag & drop a file here</div><div class="drop-zone-hint">Any file type supported — max ${MAX_FILE_SIZE/(1024*1024)} MB</div></div>
+          <input type="file" id="nf-file-input" style="display:none;" onchange="handleFileSelect(event)" />
+          <div id="nf-file-info" style="margin-top:8px;"></div><div id="nf-content-preview" style="margin-top:8px;"></div>
+        </div>
+        <div class="tab-panel" id="tab-panel-paste">
+          <textarea class="paste-textarea" id="nf-paste-content" placeholder="Paste your file content here..."></textarea>
+          <div class="char-count" id="nf-char-count">0 characters</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeNewFileModal()">Cancel</button>
+        <button class="btn-primary btn-success" onclick="submitNewFile()">➕ Stage File</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeNewFileModal(); });
+  
+  const dropZone = document.getElementById('drop-zone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('drag-over'); const file = e.dataTransfer.files[0]; if (file) processUploadedFile(file); });
+  
+  const pasteArea = document.getElementById('nf-paste-content');
+  if (pasteArea) pasteArea.addEventListener('input', () => { document.getElementById('nf-char-count').textContent = `${pasteArea.value.length} characters`; });
+  setTimeout(() => { const fnInput = document.getElementById('nf-filename'); if (fnInput) fnInput.focus(); }, 300);
+}
+
+function closeNewFileModal() { const overlay = document.getElementById('newfile-overlay'); if (overlay) overlay.remove(); State.uploadedFileData = null; }
+function switchNewFileTab(tab) {
+  State.newFileTab = tab;
+  document.getElementById('tab-btn-upload').classList.toggle('active', tab==='upload');
+  document.getElementById('tab-btn-paste').classList.toggle('active', tab==='paste');
+  document.getElementById('tab-panel-upload').classList.toggle('active', tab==='upload');
+  document.getElementById('tab-panel-paste').classList.toggle('active', tab==='paste');
+}
+function handleFileSelect(event) { const file = event.target.files[0]; if (file) processUploadedFile(file); }
+
+function processUploadedFile(file) {
+  if (file.size > MAX_FILE_SIZE) { UI.toast('File too large',`Maximum file size is ${MAX_FILE_SIZE/(1024*1024)} MB. Your file is ${(file.size/(1024*1024)).toFixed(2)} MB.`,'error'); return; }
+  State.uploadedFileData = { name: file.name, size: file.size, content: null };
+  document.getElementById('nf-file-info').innerHTML = `<div class="file-selected-info"><span>📄</span><span><strong>${escapeHtml(file.name)}</strong> — ${(file.size/1024).toFixed(1)} KB</span><span class="remove-file" onclick="clearUploadedFile()">✕</span></div>`;
+  
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    State.uploadedFileData.content = e.target.result;
+    const previewEl = document.getElementById('nf-content-preview');
+    const text = e.target.result; const preview = typeof text==='string' ? text.slice(0,500) : '[Binary file]';
+    previewEl.innerHTML = `<div class="content-preview-label">Content Preview</div><div class="content-preview">${escapeHtml(preview)}${typeof text==='string' && text.length>500?'\n...(truncated)':''}</div>`;
+    const fnInput = document.getElementById('nf-filename'); if (fnInput && !fnInput.value.trim()) fnInput.value = file.name;
+  };
+  reader.onerror = () => { UI.toast('Read Error','Failed to read file. Try pasting content instead.','error'); clearUploadedFile(); };
+  reader.readAsText(file);
+}
+
+function clearUploadedFile() { State.uploadedFileData = null; document.getElementById('nf-file-info').innerHTML = ''; document.getElementById('nf-content-preview').innerHTML = ''; document.getElementById('nf-file-input').value = ''; }
+
+async function submitNewFile() {
+  if (!State.githubToken || !State.githubUser || !State.githubRepo) { UI.toast('No repository','Please configure your repository in Settings first.','error'); return; }
+  const folderSelect = document.getElementById('nf-folder'); const folder = folderSelect ? folderSelect.value : '';
+  const filenameInput = document.getElementById('nf-filename'); let rawName = filenameInput ? filenameInput.value.trim() : '';
+  if (!rawName) { UI.toast('File name required','Please enter a file name.','warning'); return; }
+  
+  let fullPath = rawName.includes('/') ? rawName : (folder && folder !== '') ? `${folder}/${rawName}` : rawName;
+  
+  let content = '';
+  if (State.newFileTab === 'upload') { if (!State.uploadedFileData || !State.uploadedFileData.content) { UI.toast('No file selected','Please upload a file first.','warning'); return; } content = State.uploadedFileData.content; }
+  else { const pasteArea = document.getElementById('nf-paste-content'); content = pasteArea ? pasteArea.value : ''; if (!content.trim()) { UI.toast('No content','Please paste some content for the file.','warning'); return; } }
+  
+  State.stagedFiles.push({ name: fullPath, content: content });
+  closeNewFileModal(); renderStagedFiles();
+  UI.toast('File staged', `"${fullPath}" added to local staged files. Use /commit-staged or click "Commit Staged" to push to GitHub.`,'success');
+  Terminal.log('info', `File staged: ${fullPath}`);
+}
+
+// ============================================================
+// ===== CREATE BRANCH MODAL =====
+// ============================================================
+function showCreateBranchModal() {
+  const overlay = document.createElement('div'); overlay.className = 'modal-overlay';
+  overlay.innerHTML = `<div class="modal"><div class="modal-header"><div class="modal-title">⎇ Create Branch</div><button class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</button></div><div class="modal-body"><div class="form-group"><label class="form-label">Branch Name</label><input class="form-input" id="new-branch-name" placeholder="feature/my-feature" autofocus /></div><div class="form-group"><label class="form-label">From Branch</label><select class="form-input form-select" id="new-branch-from">${State.branches.map(b=>`<option ${b===State.currentBranch?'selected':''}>${escapeHtml(b)}</option>`).join('')}</select></div></div><div class="modal-footer"><button class="btn-secondary" onclick="this.closest('.modal-overlay').remove()">Cancel</button><button class="btn-primary" onclick="doCreateBranch()">Create Branch</button></div></div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+}
+
+async function doCreateBranch() {
+  const name = document.getElementById('new-branch-name').value.trim(); const from = document.getElementById('new-branch-from').value;
+  if (!name) { UI.toast('Branch name required','Please enter a branch name.','warning'); return; }
+  if (!isValidBranchName(name)) { UI.toast('Invalid branch name', 'Branch name must contain only alphanumeric characters, dashes, underscores, and forward slashes. Cannot start with dash or dot.', 'warning'); return; }
+  
+  document.querySelector('.modal-overlay').remove();
+  try { await GitHub.createBranch(name, from); UI.toast('Branch created',`${name} from ${from}`,'success'); await syncRepo(true); State.currentBranch = name; UI.renderBranches(); Storage.save(); addMessage('system',`✅ Branch **${name}** created from **${from}**`); }
+  catch(e) { UI.toast('Failed to create branch', e.message, 'error'); Terminal.log('err', `Branch creation failed: ${e.message}`); }
+}
+
+// ============================================================
+// ===== SETTINGS MODAL =====
+// ============================================================
+let settingsTab = 'ai';
+function showSettings(tab='ai') { 
+  settingsTab = tab; 
+  if (document.getElementById('settings-overlay')) document.getElementById('settings-overlay').remove();
+  const overlay = document.createElement('div'); overlay.className = 'modal-overlay'; overlay.id = 'settings-overlay';
+  overlay.innerHTML = `<div class="modal" style="max-width:600px;"><div class="modal-header"><div class="modal-title">⚙ Settings</div><button class="modal-close" onclick="closeSettings()">✕</button></div><div class="modal-body" style="padding:16px 20px;"><div class="settings-layout"><div class="settings-sidebar"><div class="settings-nav"><div class="settings-nav-item ${settingsTab==='ai'?'active':''}" onclick="switchSettingsTab('ai')">🤖 AI Provider</div><div class="settings-nav-item ${settingsTab==='repo'?'active':''}" onclick="switchSettingsTab('repo')">📦 Repository</div><div class="settings-nav-item ${settingsTab==='security'?'active':''}" onclick="switchSettingsTab('security')">🔒 Security</div></div></div><div class="settings-content" id="settings-content">${renderSettingsContent(settingsTab)}</div></div></div><div class="modal-footer"><button class="btn-secondary" onclick="closeSettings()">Cancel</button><button class="btn-primary" onclick="saveSettings()">Save Settings</button></div></div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeSettings(); });
+}
+function switchSettingsTab(tab) { settingsTab = tab; document.querySelectorAll('.settings-nav-item').forEach((el,i) => el.classList.toggle('active', ['ai','repo','security'][i]===tab)); document.getElementById('settings-content').innerHTML = renderSettingsContent(tab); }
+function renderSettingsContent(tab) {
+  if (tab==='ai') return `<div class="form-section"><div class="form-section-title">AI Provider</div><div class="provider-tabs"><button class="provider-tab ${State.provider==='gemini'?'active':''}" onclick="selectProvider('gemini')">✨ Gemini</button><button class="provider-tab ${State.provider==='groq'?'active':''}" onclick="selectProvider('groq')">⚡ Groq</button></div><div class="form-group"><label class="form-label">API Key</label><input class="form-input" type="password" id="s-api-key" value="${escapeHtml(State.apiKey)}" placeholder="Enter your API key…" /></div><div class="form-group"><label class="form-label">Model Name</label><input class="form-input" id="s-model" value="${escapeHtml(State.aiModel)}" placeholder="${State.provider==='gemini'?'gemini-2.0-flash':'llama-3.3-70b-versatile'}" /></div></div>`;
+  if (tab==='repo') return `<div class="form-section"><div class="form-section-title">GitHub Repository</div><div class="form-group"><label class="form-label">Personal Access Token</label><input class="form-input" type="password" id="s-gh-token" value="${escapeHtml(State.githubToken)}" placeholder="ghp_xxxxxxxxxxxx" /></div><div class="form-group"><label class="form-label">GitHub Username</label><input class="form-input" id="s-gh-user" value="${escapeHtml(State.githubUser)}" placeholder="your-username" /></div><div class="form-group"><label class="form-label">Repository Name</label><input class="form-input" id="s-gh-repo" value="${escapeHtml(State.githubRepo)}" placeholder="my-repo" /></div><button class="btn-primary" onclick="saveSettingsAndSync()">Save & Sync Repository</button></div>`;
+  if (tab==='security') { const info = Storage.getExpiryInfo(); return `<div class="form-section"><div class="form-section-title">Session Security</div>${info?`<div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-xs);padding:12px;margin-bottom:16px;">🔒 Session expires in: <strong style="color:${info.warning?'var(--yellow)':'var(--green)'};">${info.days}d ${info.hours}h</strong></div>`:''}<button class="btn-primary btn-danger" onclick="clearAllCredentials()" style="background:var(--red);border-color:var(--red);">🗑 Clear all credentials</button></div>`; }
+  return '';
+}
+function selectProvider(p) { State.provider = p; document.querySelectorAll('.provider-tab').forEach((el,i) => el.classList.toggle('active', ['gemini','groq'][i]===p)); const modelInput = document.getElementById('s-model'); if (modelInput) modelInput.placeholder = p==='gemini'?'gemini-2.0-flash':'llama-3.3-70b-versatile'; }
+function saveSettings() {
+  const apiKey = document.getElementById('s-api-key'); const model = document.getElementById('s-model');
+  const ghToken = document.getElementById('s-gh-token'); const ghUser = document.getElementById('s-gh-user'); const ghRepo = document.getElementById('s-gh-repo');
+  if (apiKey) State.apiKey = apiKey.value.trim(); if (model) State.aiModel = model.value.trim();
+  if (ghToken) State.githubToken = ghToken.value.trim(); if (ghUser) State.githubUser = ghUser.value.trim(); if (ghRepo) State.githubRepo = ghRepo.value.trim();
+  Storage.save(); UI.updateExpiryBadge(); closeSettings(); UI.toast('Settings saved','Your configuration has been saved.','success');
+}
+async function saveSettingsAndSync() { saveSettings(); document.getElementById('settings-overlay')?.remove(); await syncRepo(); }
+function closeSettings() { document.getElementById('settings-overlay')?.remove(); }
+function clearAllCredentials() { if (!confirm('Clear all credentials? This will log you out.')) return; Storage.clear(); State.apiKey=''; State.githubToken=''; State.githubUser=''; State.githubRepo=''; State.provider='gemini'; State.aiModel=''; State.connected=false; UI.updateStatus(false,'Not connected'); document.getElementById('repo-pill-text').textContent='No repo connected'; closeSettings(); UI.toast('Cleared','All credentials removed','success'); }
+
+// ============================================================
+// ===== TERMINAL TOGGLE & RESIZER =====
+// ============================================================
+function toggleTerminal(forceOpen) { const wrapper = document.getElementById('terminal-wrapper'); const btn = document.getElementById('terminal-toggle'); State.terminalOpen = forceOpen !== undefined ? forceOpen : !State.terminalOpen; wrapper.classList.toggle('open', State.terminalOpen); btn.classList.toggle('terminal-open', State.terminalOpen); btn.textContent = State.terminalOpen ? '▾ LOGS' : '▸ LOGS'; if (State.terminalOpen) document.getElementById('terminal-output').scrollTop = document.getElementById('terminal-output').scrollHeight; }
+function clearTerminal() { Terminal.clear(); }
+
+(function initResizer() {
+  const resizer = document.getElementById('resizer'); const sidebar = document.getElementById('sidebar');
+  let dragging = false, startX = 0, startW = 0;
+  const onMove = (e) => { if (!dragging) return; sidebar.style.width = Math.max(160, Math.min(500, startW + e.clientX - startX)) + 'px'; };
+  const onUp = () => { if (!dragging) return; dragging=false; resizer.classList.remove('dragging'); document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp); document.body.style.cursor=''; document.body.style.userSelect=''; };
+  resizer.addEventListener('mousedown', e => { dragging=true; startX=e.clientX; startW=sidebar.offsetWidth; resizer.classList.add('dragging'); document.body.style.cursor='col-resize'; document.body.style.userSelect='none'; document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp); });
+})();
+document.getElementById('sidebar-toggle').addEventListener('click', () => { const sidebar = document.getElementById('sidebar'); State.sidebarOpen = !State.sidebarOpen; if (window.innerWidth <= 768) sidebar.classList.toggle('mobile-open', State.sidebarOpen); else sidebar.classList.toggle('collapsed', !State.sidebarOpen); });
+
+// ============================================================
+// ===== INPUT HANDLING & MARKDOWN =====
+// ============================================================
+const chatInput = document.getElementById('chat-input');
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } });
+chatInput.addEventListener('input', () => autoResizeInput(chatInput));
+function autoResizeInput(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 140) + 'px'; }
+
+function renderMarkdown(text) {
+  if (!text) return ''; let html = escapeHtml(text);
+  html = html.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => `<pre><code class="lang-${escapeHtml(lang)}">${escapeHtml(code.trim())}</code></pre>`);
+  html = html.replace(/`([^`]+)`/g, (match, code) => `<code>${escapeHtml(code)}</code>`); 
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/\*([^*\n]+)\*/g, '<em>$1</em>'); 
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>'); 
+  html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+  html = html.replace(/^---$/gm, '<hr>'); 
+  html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
+  html = html.replace(/^[\-\*] (.+)$/gm, '<li>$1</li>'); 
+  html = html.replace(/(<li>[\s\S]+?<\/li>)/g, '<ul>$1</ul>');
+  html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>'); 
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = html.replace(/\n(?!<\/?(ul|ol|li|h[123]|pre|blockquote|hr))/g, '<br>');
+  return html;
+}
+
+// ============================================================
+// ===== KEYBOARD SHORTCUTS & DRAG & DROP =====
+// ============================================================
+const handleKeyboardShortcuts = (e) => {
+  if ((e.ctrlKey||e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('chat-input').focus(); }
+  if ((e.ctrlKey||e.metaKey) && e.shiftKey && e.key === 'L') { e.preventDefault(); toggleTerminal(); }
+  if ((e.ctrlKey||e.metaKey) && e.key === ',') { e.preventDefault(); showSettings('ai'); }
+  if ((e.ctrlKey||e.metaKey) && e.key === 'n') { e.preventDefault(); showNewFileModal(); }
+  if (e.key === 'Escape') { const overlay = document.querySelector('.modal-overlay'); if (overlay && overlay.id !== 'settings-overlay') overlay.remove(); }
+};
+document.addEventListener('keydown', handleKeyboardShortcuts);
+
+const dragOverlay = document.getElementById('drag-overlay'); let dragCounter = 0;
+const handleDragEnter = (e) => { e.preventDefault(); dragCounter++; if (dragCounter===1) dragOverlay.style.display='flex'; };
+const handleDragLeave = (e) => { e.preventDefault(); dragCounter--; if (dragCounter<=0) { dragCounter=0; dragOverlay.style.display='none'; } };
+const handleDragOver = (e) => e.preventDefault();
+const handleDrop = (e) => { e.preventDefault(); dragCounter=0; dragOverlay.style.display='none'; const file = e.dataTransfer.files[0]; if (file) { showNewFileModal(); setTimeout(() => processUploadedFile(file), 400); } };
+document.addEventListener('dragenter', handleDragEnter);
+document.addEventListener('dragleave', handleDragLeave);
+document.addEventListener('dragover', handleDragOver);
+document.addEventListener('drop', handleDrop);
+
+// ============================================================
+// ===== ONLINE/OFFLINE & RESTORE CHAT =====
+// ============================================================
+const handleOnline = () => { Terminal.log('ok', 'Connection restored'); UI.toast('Back online', 'Your connection has been restored.', 'success', 3000); };
+const handleOffline = () => { Terminal.log('warn', 'Connection lost'); UI.toast('Offline', 'You are currently offline. Some features may not work.', 'warning', 5000); };
+window.addEventListener('online', handleOnline);
+window.addEventListener('offline', handleOffline);
+
+function restoreChatHistory() {
+  const history = State.chatHistory; if (!history || history.length===0) return;
+  const chatArea = document.getElementById('chat-area'); const welcome = document.getElementById('welcome'); if (welcome) welcome.remove();
+  const recent = history.slice(-30);
+  for (const entry of recent) { if (entry.role==='user') { addMessage('user', entry.content); State.messages.push({ role:'user', content:entry.content }); } else if (entry.role==='ai') { addMessage('ai', entry.content); State.messages.push({ role:'assistant', content:entry.content }); } else if (entry.role==='system') addMessage('system', entry.content); }
+  if (recent.length > 0) { const divider = document.createElement('div'); divider.style.cssText = 'text-align:center;font-size:10px;color:var(--text-3);padding:8px 0;'; divider.textContent = '— restored from previous session —'; chatArea.insertBefore(divider, chatArea.children[0]); chatArea.scrollTop = chatArea.scrollHeight; }
+}
+
+// ============================================================
+// ===== INIT (WITH DOMContentLoaded + OFFLINE CHECK) =====
+// ============================================================
+async function init() {
+  Terminal.log('info', `GitMoire v${APP_VERSION} initializing...`);
+
+  if (!navigator.onLine) {
+    Terminal.log('warn', 'Application started in offline mode');
+    UI.toast(
+      'Offline Mode',
+      'You are currently offline. Some features may not work.',
+      'warning',
+      5000
+    );
+  }
+
+  const loaded = Storage.load();
+
+  if (loaded) {
+    Terminal.log('ok','Session loaded from storage');
+    UI.updateExpiryBadge();
+  }
+
+  importFromForgeEdit();
+
+  if (State.chatHistory.length > 0) {
+    restoreChatHistory();
+  }
+
+  UI.renderContextFiles();
+  UI.renderInputContextTags();
+
+  renderStagedFiles();
+
+  if (State.githubToken && State.githubUser && State.githubRepo) {
+    UI.updateStatus(false,'Syncing...');
+    await syncRepo(true);
+    Terminal.log('ok','Auto-sync complete');
+  } else {
+    UI.updateStatus(false,'Not connected');
+    Terminal.log('warn','No repo configured — open Settings to get started');
+  }
+
+  if (!loaded) {
+    setTimeout(() =>
+      UI.toast(
+        'Welcome to GitMoire!',
+        'Open Settings (⚙) to connect your GitHub repo and AI provider.',
+        'info',
+        6000
+      ),
+      500
+    );
+  }
+
+  Terminal.log('ok','GitMoire ready');
+}
+  
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } 
+else { init(); }
+
+// ============================================================
+// ===== JS MINIFIER (Terser) - BROWSER-SAFE VERSION =====
+// ============================================================
+const Minifier = {
+  terserLoaded: false,
+  terserLoading: false,
+  sourceMapLoaded: false,
+
+async loadTerser() {
+  // ✅ Cek apakah Terser & source-map udah ready
+  const terserReady = typeof window.Terser !== 'undefined' && typeof window.Terser.minify === 'function';
+  const sourceMapReady = typeof window.sourceMap !== 'undefined' && typeof window.sourceMap.SourceMapConsumer !== 'undefined';
+  
+  if (Minifier.terserLoaded && Minifier.sourceMapLoaded && terserReady && sourceMapReady) {
+    return true;
+  }
+  
+  if (Minifier.terserLoading) {
+    // Tunggu loading selesai
+    return new Promise((resolve) => {
+      const checkLoaded = setInterval(() => {
+        if (Minifier.terserLoaded) {
+          clearInterval(checkLoaded);
+          resolve(true);
+        }
+      }, 100);
+    });
+  }
+
+  Minifier.terserLoading = true;
+  Terminal.log('info', '⏳ Loading Terser & source-map libraries...');
+
+  // ===== LOAD SOURCE-MAP DULU =====
+  if (!sourceMapReady) {
+    await new Promise((resolve, reject) => {
+      const smScript = document.createElement('script');
+      smScript.src = 'https://cdn.jsdelivr.net/npm/source-map@0.7.4/dist/source-map.js';
+      smScript.integrity = 'sha384-7nbLFUecQxw06lMt06dw8DGRrlWusyDTU8G91wTImElsKyj4qVr+L5iKJsIrJniH';
+      smScript.crossOrigin = 'anonymous';
+      smScript.onload = () => {
+        Terminal.log('ok', '✅ source-map library loaded');
+        Minifier.sourceMapLoaded = true;
+        resolve();
+      };
+      smScript.onerror = () => {
+        Terminal.log('warn', '⚠ source-map library failed to load, maps disabled');
+        Minifier.sourceMapLoaded = false;
+        resolve(); // Jangan reject, tetep lanjut tanpa source map
+      };
+      document.head.appendChild(smScript);
+    });
+  } else {
+    Minifier.sourceMapLoaded = true;
+  }
+
+  // ===== LOAD TERSER =====
+  if (!terserReady) {
+    await new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/terser@5.48.0/dist/bundle.min.js';
+      script.integrity = 'sha384-nYyDNjo1OVpfKHZ63k1Otd8qsBz1vkpbGWSazT+cTpdIcSsykwcigTOSBdCDVaRQ';
+      script.crossOrigin = 'anonymous';
+      
+      script.onload = () => {
+        setTimeout(() => {
+          if (typeof window.Terser !== 'undefined' && typeof window.Terser.minify === 'function') {
+            Minifier.terserLoaded = true;
+            Terminal.log('ok', '✅ Terser library loaded');
+            resolve();
+          } else {
+            console.error('[Minifier] Terser loaded but API not found:', window.Terser);
+            Minifier.terserLoaded = false;
+            resolve(); // Tetep resolve, biar gak hang
+          }
+        }, 150);
+      };
+      
+      script.onerror = (e) => {
+        console.error('[Minifier] Failed to load Terser script', e);
+        Minifier.terserLoaded = false;
+        resolve();
+      };
+      
+      document.head.appendChild(script);
+    });
+  } else {
+    Minifier.terserLoaded = true;
+  }
+
+  Minifier.terserLoading = false;
+
+  // Final check
+  if (Minifier.terserLoaded) {
+    if (Minifier.sourceMapLoaded) {
+      Terminal.log('ok', '✅ Terser & source-map libraries ready');
+    } else {
+      Terminal.log('warn', '⚠ Terser ready (source-map disabled)');
+    }
+    return true;
+  } else {
+    UI.toast('Minifier Error', 'Terser library failed to initialize. Check console.', 'error');
+    return false;
+  }
+},
+
+async minifyMarkedFiles() {
+  if (!State.githubToken || !State.githubUser || !State.githubRepo) {
+    UI.toast('Not connected', 'Please connect GitHub repo first to minify files.', 'warning');
+    return;
+  }
+
+  const jsFiles = State.contextFiles.filter(f => f.toLowerCase().endsWith('.js'));
+  if (jsFiles.length === 0) {
+    UI.toast('No JS files marked', 'Please select JavaScript files in the tree first.', 'warning');
+    return;
+  }
+
+  if (!await Minifier.loadTerser()) {
+    Terminal.log('err', 'Aborting minify: Terser not available');
+    return;
+  }
+
+  const TerserLib = window.Terser;
+  if (!TerserLib || !TerserLib.minify) {
+    UI.toast('Minifier Error', 'Terser is not properly loaded. Please refresh.', 'error');
+    return;
+  }
+
+  Terminal.log('info', `⚡ Minifying ${jsFiles.length} marked JS file(s)...`);
+  UI.toast('Minifying', `Processing ${jsFiles.length} file(s)...`, 'info', 3000);
+
+  let successCount = 0;
+  for (const filePath of jsFiles) {
+    try {
+      Terminal.log('info', `Processing: ${filePath}`);
+      const data = await GitHub.getFileContent(filePath);
+      if (!data || !data.content) throw new Error('Empty file content from GitHub');
+      
+      const content = base64Decode(data.content);
+
+      // ===== ENABLE SOURCE MAP GENERATION =====
+      const result = await TerserLib.minify(content, {
+        format: {
+          comments: (node, comment) => {
+            const text = comment.value;
+            return /@license|@preserve|RaaJS|ANATOMI|FILOSOFI|CHANGELOG|v\d+\.\d+/.test(text);
+          },
+          ascii_only: false,
+          beautify: false
+        },
+        // ✅ ENABLE SOURCE MAP
+        sourceMap: {
+          url: `${filePath.split('/').pop().replace('.js', '.min.js')}.map`,
+          filename: filePath.split('/').pop(),
+          includeSources: false
+        },
+        compress: {
+          drop_console: false,
+          pure_funcs: [],
+          keep_fnames: /Raa|Plugin/,
+          module: false,
+          toplevel: true,
+          passes: 2
+        },
+        mangle: {
+          toplevel: true,
+          reserved: ['Raa', 'RaaTemplate', 'window', 'document', 'queueMicrotask']
+        },
+        parse: { bare_returns: false }
+      });
+
+      if (result.error) throw new Error(result.error);
+      if (!result.code) throw new Error('Minification produced empty output');
+      
+      // Tentukan path output
+      const minPath = filePath.replace(/\.js$/i, '.min.js');
+      const mapPath = minPath + '.map';
+      
+      // Build comment untuk file .min.js
+      const buildComment = `/*! Minified with GitMoire @ ${new Date().toISOString().split('T')[0]} 
+ * Source: ${filePath}
+ * v${APP_VERSION}
+ */\n`;
+      
+      const finalCode = buildComment + result.code;
+
+      // ✅ PUSH .min.js DAN .map KE STAGED FILES
+      State.stagedFiles.push({ name: minPath, content: finalCode });
+      
+      // ✅ Generate & push .map file
+      if (result.map && typeof result.map === 'object') {
+        const mapContent = JSON.stringify(result.map);
+        State.stagedFiles.push({ name: mapPath, content: mapContent });
+        Terminal.log('ok', `✓ ${filePath} → ${minPath} + ${mapPath.split('/').pop()}`);
+      } else if (result.map && typeof result.map === 'string') {
+        // Fallback: kalo result.map udah string JSON
+        State.stagedFiles.push({ name: mapPath, content: result.map });
+        Terminal.log('ok', `✓ ${filePath} → ${minPath} + ${mapPath.split('/').pop()}`);
+      } else {
+        Terminal.log('warn', `⚠ ${filePath} → ${minPath} (no source map generated)`);
+      }
+
+      successCount++;
+      
+    } catch (e) {
+      console.error('[Minify Error]', filePath, e);
+      
+      // ✅ FALLBACK: Source map failed, coba tanpa source map
+      if (e.message.includes('sourceMap') || e.message.includes('SourceMap')) {
+        Terminal.log('warn', `Retrying ${filePath} without source map...`);
+        try {
+          const data = await GitHub.getFileContent(filePath);
+          const content = base64Decode(data.content);
+          
+          const result = await TerserLib.minify(content, {
+            format: { comments: /@license|@preserve|RaaJS/, ascii_only: false },
+            sourceMap: false,
+            compress: { toplevel: true },
+            mangle: { toplevel: true, reserved: ['Raa', 'RaaTemplate', 'window'] }
+          });
+          
+          if (result.error) throw result.error;
+          
+          const minPath = filePath.replace(/\.js$/i, '.min.js');
+          const finalCode = `/*! Minified with GitMoire */\n` + result.code;
+          
+          State.stagedFiles.push({ name: minPath, content: finalCode });
+          Terminal.log('ok', `✓ ${filePath} → ${minPath} (no map, fallback mode)`);
+          successCount++;
+          continue;
+        } catch (fallbackErr) {
+          Terminal.log('err', `Fallback also failed for ${filePath}: ${fallbackErr.message}`);
+        }
+      }
+      
+      Terminal.log('err', `✗ Failed to minify ${filePath}: ${e.message}`);
+      UI.toast('Minify failed', `Error on ${filePath.split('/').pop()}: ${e.message}`, 'error');
+    }
+  }
+
+  renderStagedFiles();
+  
+  // Hitung total staged files
+  const minFiles = State.stagedFiles.filter(f => f.name.endsWith('.min.js')).length;
+  const mapFiles = State.stagedFiles.filter(f => f.name.endsWith('.map')).length;
+  
+  UI.toast('Minification complete', 
+    `${minFiles} .min.js + ${mapFiles} .map file(s) staged.`, 
+    'success');
+    
+  if (successCount > 0) {
+    addMessage('system', `✅ Minified ${successCount} JS file(s) with source maps.`);
+    addMessage('system', `📦 ${minFiles} .min.js + ${mapFiles} .map files staged. Use /commit-staged to push.`);
+  }
+}
+
+};
+</script>
+<style id="gm-ext-css">
+#actions-bar{display:flex;gap:6px;padding:8px 20px;overflow-x:auto;background:var(--bg-1);border-top:1px solid var(--border);flex-shrink:0}
+.act-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:var(--radius-xs);background:var(--bg-glass);color:var(--text-1);font:500 12px var(--font-sans);cursor:pointer;white-space:nowrap;transition:all var(--transition)}
+.act-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.act-sep{width:1px;background:var(--border);margin:2px 4px;flex-shrink:0}
+.tree-edit{margin-left:auto;opacity:0;font-size:11px;padding:0 4px;border-radius:4px}
+.tree-item:hover .tree-edit{opacity:.8}.tree-edit:hover{opacity:1;color:var(--accent)}
+@media (hover:none){.tree-edit{opacity:.7}}
+.tree-item.has-draft{box-shadow:inset 2px 0 0 var(--orange)}
+.cr-head{font-size:10px;font-weight:700;color:var(--text-2);padding:8px 10px 2px;display:flex;justify-content:space-between}
+.cr-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr-btn{cursor:pointer;color:var(--text-3);padding:0 3px;font-size:12px;text-decoration:none}.cr-btn:hover{color:var(--accent)}
+.pl-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-xs);font-size:12px;color:var(--text-1)}
+.pl-row:hover{background:var(--accent-dim)}.pl-row.click{cursor:pointer}
+.pl-main{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl-sub{font-size:10px;color:var(--text-3);flex-shrink:0}
+.gm-editor{width:100%;height:56vh;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-xs);color:var(--text-0);padding:12px;font:12px/1.6 var(--font-mono);tab-size:2;white-space:pre;overflow:auto;resize:none;outline:none}
+.gm-editor:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,143,247,.1)}
+.diff-box{max-height:56vh;overflow:auto;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-xs);padding:8px}
+.diff-box .diff-line{white-space:pre}
+</style>
+<script>
+(function(){
+const $=id=>document.getElementById(id), esc=escapeHtml;
+const R=()=>`/repos/${State.githubUser}/${State.githubRepo}`;
+const encP=p=>p.split('/').map(encodeURIComponent).join('/');
+const API=(m,p,b)=>GitHub.request(m,R()+p,b);
+const err=e=>UI.toast('Request failed',e.message,'error');
+const safePath=p=>typeof p==='string'&&p.length>0&&p.length<256&&!/^\/|\\|[\u0000-\u001f]/.test(p)&&!p.split('/').some(x=>x===''||x==='.'||x==='..'||x.toLowerCase()==='.git');
+const isText=s=>!s.includes('\u0000')&&!s.includes('\uFFFD');
+function ready(){if(State.githubToken&&State.githubUser&&State.githubRepo)return true;UI.toast('Not connected','Set your token and repository in Settings.','warning');showSettings('repo');return false}
+function flat(n=State.repoTree,o={}){for(const x of n){if(x.type==='tree')flat(x.children||[],o);else o[x.path]=x.sha}return o}
+const files=()=>{const s=new Set(Object.keys(flat()));Changes.list.forEach(c=>c.type==='D'?s.delete(c.path):s.add(c.path));return[...s].sort().map(p=>({label:p,icon:getFileIcon(p)}))};
+
+/* ---------- persistence (IndexedDB) ---------- */
+const DB={open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open('gitmoire',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+async get(k){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch{return null}},
+async set(k,v){const d=await this.open();return new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=ok})}};
+
+/* ---------- change set: draft -> staged -> commit ---------- */
+const Changes={list:[],k:'',
+key:()=>`changes:${State.githubUser}/${State.githubRepo}@${State.currentBranch||''}`,
+async load(){const carry=(!this.k||this.k.endsWith('@'))?this.list:[];this.k=this.key();this.list=(await DB.get(this.k))||[];carry.forEach(c=>{if(!this.find(c.path))this.list.push(c)});this.save();render()},
+save(){DB.set(this.k||this.key(),this.list).catch(()=>{})},
+find(p){return this.list.find(c=>c.path===p)},
+put(path,content,stage){if(!safePath(path)){UI.toast('Invalid path',"Paths can't contain '..' or '.git', or start with '/'.",'error');return}let c=this.find(path);if(!c){c={path,base:flat()[path]||null};this.list.push(c)}
+ c.type=c.base?'M':'A';c.content=content;c.stage=stage?'staged':'draft';this.save();render()},
+del(path){const c=this.find(path),sha=flat()[path];
+ if(c&&!c.base)this.list=this.list.filter(x=>x!==c);
+ else if(c){c.type='D';c.content='';c.stage='draft'}
+ else if(sha)this.list.push({path,type:'D',base:sha,content:'',stage:'draft'});
+ this.save();render()},
+drop(path){this.list=this.list.filter(c=>c.path!==path);this.save();render()}};
+
+function render(){
+ const L=Changes.list,d=L.filter(c=>c.stage!=='staged'),s=L.filter(c=>c.stage==='staged');
+ const row=c=>`<div class="staged-file-row" data-p="${encodeURIComponent(c.path)}"><span class="cf-badge ${c.type}">${c.type}</span><span class="cr-name" title="${esc(c.path)}">${esc(c.path)}</span>${c.stage==='staged'?'<span class="cr-btn" data-a="unstage" title="Move back to drafts">▼</span>':(c.type!=='D'?'<span class="cr-btn" data-a="edit" title="Edit">✎</span>':'')+'<span class="cr-btn" data-a="stage" title="Stage">▲</span>'}<span class="cr-btn" data-a="diff" title="View changes">≠</span><span class="cr-btn" data-a="drop" title="Discard">✕</span></div>`;
+ $('staged-files').innerHTML=L.length?(d.length?`<div class="cr-head"><span>Drafts (${d.length})</span><span class="cr-btn" data-a="stageall">Stage all</span></div>${d.map(row).join('')}`:'')+(s.length?`<div class="cr-head"><span>Staged (${s.length})</span><span class="cr-btn" data-a="unstageall">Unstage all</span></div>${s.map(row).join('')}`:''):'<div class="tree-empty" style="padding:8px 0;">No drafts yet. Edit a file or add one.</div>';
+ const cb=$('commit-staged-btn');if(cb)cb.disabled=!s.length;
+ const wb=$('welcome-commit-staged');if(wb)wb.style.display=s.length?'inline-flex':'none';
+ document.querySelectorAll('#file-tree .tree-item.file').forEach(i=>i.classList.toggle('has-draft',!!Changes.find(i.dataset.path)));
+}
+$('staged-files').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const r=a.closest('[data-p]'),p=r&&decodeURIComponent(r.dataset.p),k=a.dataset.a;
+ if(k==='edit')return openEditor(p);if(k==='diff')return showDiff(p);if(k==='drop')return Changes.drop(p);
+ if(k==='stageall')Changes.list.forEach(c=>c.stage='staged');else if(k==='unstageall')Changes.list.forEach(c=>c.stage='draft');
+ else Changes.find(p).stage=k==='stage'?'staged':'draft';
+ Changes.save();render()});
+const ti=document.querySelector('#staged-files-section .sidebar-title');if(ti)ti.firstChild.textContent='📋 Drafts & staged ';
+
+/* ---------- generic helpers ---------- */
+function gmConfirm(msg,danger){return new Promise(res=>{const o=modal('Please confirm',`<div style="font-size:13px;line-height:1.6">${esc(msg).replace(/\n/g,'<br>')}</div>`,{id:'gm-confirm',footer:`<button class="btn-secondary" data-x>Cancel</button><button class="${danger?'btn-primary btn-danger':'btn-primary'}" id="cf-ok">Continue</button>`});
+ o.querySelector('#cf-ok').onclick=()=>{o.remove();res(true)};o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))res(false)})})}
+function modal(title,body,{id='gm-panel',footer='',wide=640}={}){$(id)?.remove();const o=document.createElement('div');o.className='modal-overlay';o.id=id;
+ o.innerHTML=`<div class="modal" style="max-width:${wide}px"><div class="modal-header"><div class="modal-title">${title}</div><button class="modal-close" data-x>✕</button></div><div class="modal-body" style="padding:14px 18px">${body}</div>${footer?`<div class="modal-footer">${footer}</div>`:''}</div>`;
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))o.remove()});document.body.appendChild(o);return o}
+function pick(title,items,cb){if(!items.length){UI.toast('Nothing to show','Sync the repository first.','info');return}
+ const o=modal(title,'<input class="form-input" id="pk-q" placeholder="Filter…" style="margin-bottom:8px"><div id="pk-l" style="max-height:50vh;overflow:auto"></div>'),l=o.querySelector('#pk-l'),q=o.querySelector('#pk-q');
+ const draw=()=>{const f=q.value.toLowerCase(),m=items.filter(i=>i.label.toLowerCase().includes(f)).slice(0,80);
+  l.innerHTML=m.map((i,n)=>`<div class="pl-row click" data-i="${n}"><span>${i.icon||''}</span><span class="pl-main">${esc(i.label)}</span></div>`).join('')||'<div class="tree-empty">No matches</div>';
+  l.querySelectorAll('.pl-row').forEach(r=>r.onclick=()=>{o.remove();cb(m[+r.dataset.i])})};
+ q.oninput=draw;draw();q.focus()}
+function ask(title,label,val='',type='text'){return new Promise(res=>{const o=modal(title,`<div class="form-group"><label class="form-label">${label}</label><input class="form-input" id="ask-v" type="${type}" value="${esc(val)}"></div>`,{id:'gm-ask',footer:'<button class="btn-secondary" data-x>Cancel</button><button class="btn-primary" id="ask-ok">OK</button>'});
+ const i=o.querySelector('#ask-v');i.focus();i.select();const ok=()=>{const v=i.value.trim();o.remove();res(v||null)};
+ o.querySelector('#ask-ok').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()};o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))res(null)})})}
+
+/* ---------- diff ---------- */
+function diffHTML(a,b){const A=a.split('\n'),B=b.split('\n');let s=0;while(s<A.length&&s<B.length&&A[s]===B[s])s++;
+ let ea=A.length,eb=B.length;while(ea>s&&eb>s&&A[ea-1]===B[eb-1]){ea--;eb--}
+ if(s===ea&&s===eb)return'<div class="tree-empty">No differences from GitHub</div>';
+ const ma=A.slice(s,ea),mb=B.slice(s,eb),out=[],n=ma.length,m=mb.length;
+ A.slice(Math.max(0,s-3),s).forEach(l=>out.push(['ctx',l]));
+ if(n*m>4e6){ma.forEach(l=>out.push(['rem',l]));mb.forEach(l=>out.push(['add',l]))}
+ else{const W=m+1,t=new Uint16Array((n+1)*W);
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i*W+j]=ma[i]===mb[j]?t[(i+1)*W+j+1]+1:Math.max(t[(i+1)*W+j],t[i*W+j+1]);
+  let i=0,j=0;while(i<n&&j<m){if(ma[i]===mb[j]){out.push(['ctx',ma[i++]]);j++}else if(t[(i+1)*W+j]>=t[i*W+j+1])out.push(['rem',ma[i++]]);else out.push(['add',mb[j++]])}
+  while(i<n)out.push(['rem',ma[i++]]);while(j<m)out.push(['add',mb[j++]])}
+ A.slice(ea,ea+3).forEach(l=>out.push(['ctx',l]));
+ const p={add:'+ ',rem:'− ',ctx:'  '};return out.map(([k,l])=>`<div class="diff-line ${k}">${p[k]}${esc(l)}</div>`).join('')}
+const cache={};
+const blob=async sha=>cache[sha]??=base64Decode((await API('GET','/git/blobs/'+sha)).content);
+async function showDiff(p){const c=Changes.find(p);try{const base=c.base?await blob(c.base):'';modal(esc(p),`<div class="diff-box">${diffHTML(base,c.content)}</div>`,{wide:820})}catch(e){err(e)}}
+
+/* ---------- editor ---------- */
+async function openEditor(path){
+ if(!ready())return;const c=Changes.find(path);
+ if(c&&c.type==='D'){UI.toast('Marked for deletion','Discard the deletion draft to edit this file.','warning');return}
+ const sha=c?c.base:flat()[path];let base='',text;
+ try{if(sha)base=await blob(sha);text=c?c.content:base}catch(e){err(e);return}
+ if(!isText(text)){UI.toast('Binary file',"This file can't be edited as text.",'warning');return}
+ $('editor-overlay')?.remove();const o=document.createElement('div');o.className='modal-overlay';o.id='editor-overlay';
+ o.innerHTML=`<div class="modal" style="max-width:920px"><div class="modal-header"><div class="modal-title" style="font-family:var(--font-mono);font-size:13px">${getFileIcon(path)} ${esc(path)}${sha?'':' (new)'}</div><button class="modal-close" data-x>✕</button></div><div class="modal-body" style="padding:12px 16px"><div class="tab-nav"><button class="tab-btn active" data-t="e">Edit</button><button class="tab-btn" data-t="d">Changes</button></div><textarea class="gm-editor" spellcheck="false"></textarea><div class="diff-box" style="display:none"></div><div class="char-count" id="ed-info"></div></div><div class="modal-footer"><button class="btn-secondary" data-x>Close</button><button class="btn-secondary" data-s="0">Save draft</button><button class="btn-primary btn-success" data-s="1">Save &amp; stage</button></div></div>`;
+ const ta=o.querySelector('textarea'),db=o.querySelector('.diff-box'),info=o.querySelector('#ed-info');ta.value=text;let dirty=false;
+ const upd=()=>{info.textContent=`${ta.value.split('\n').length} lines, ${ta.value.length} chars${dirty?' — unsaved edits':''}`};
+ const close=async()=>{if(dirty&&!await gmConfirm('Discard unsaved edits?',true))return;o.remove()};o._close=close;
+ const save=st=>{const v=ta.value;if(sha&&v===base){Changes.drop(path);UI.toast('No changes','Matches GitHub; draft removed.','info',2500)}else{Changes.put(path,v,st);UI.toast(st?'Staged':'Draft saved',path,'success',2000)}dirty=false;if(st)o.remove();else upd()};
+ ta.oninput=()=>{dirty=true;upd()};
+ ta.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end');ta.oninput()}else if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save(false)}};
+ o.addEventListener('click',e=>{const x=e.target.closest('[data-x]'),s=e.target.closest('[data-s]'),t=e.target.closest('[data-t]');
+  if(x)close();else if(s)save(s.dataset.s==='1');else if(t){const d=t.dataset.t==='d';o.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b===t));ta.style.display=d?'none':'';db.style.display=d?'':'none';if(d)db.innerHTML=diffHTML(base,ta.value)}});
+ document.body.appendChild(o);upd();ta.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gm-confirm')){e.stopImmediatePropagation();$('gm-confirm').querySelector('[data-x]').click();return}const o=$('editor-overlay');if(o&&e.key==='Escape'){e.stopImmediatePropagation();o._close()}},true);
+$('file-tree').addEventListener('click',e=>{const b=e.target.closest('.tree-edit');if(!b)return;e.stopPropagation();openEditor(b.closest('.tree-item').dataset.path)},true);
+$('file-tree').addEventListener('dblclick',e=>{const i=e.target.closest('.tree-item.file');if(i)openEditor(i.dataset.path)});
+
+/* ---------- atomic commit (Git Data API) ---------- */
+const defMsg=st=>st.length===1?`chore: ${{A:'add',M:'update',D:'remove'}[st[0].type]} ${st[0].path}`:`chore: update ${st.length} files`;
+function openCommit(){if(!ready())return;const st=Changes.list.filter(c=>c.stage==='staged');
+ if(!st.length){UI.toast('Nothing staged','Stage drafts first.','warning');return}
+ const wf=st.some(c=>/^\.github\/workflows\//i.test(c.path));
+ const o=modal('Commit staged changes',`<div class="form-group"><label class="form-label">Branch</label><input class="form-input" id="cm-br" value="${esc(State.currentBranch)}" style="font-family:var(--font-mono)"><div class="form-hint" id="cm-note">A new name creates the branch from ${esc(State.currentBranch)}.</div></div><div class="form-group"><label class="form-label">Message</label><input class="form-input" id="cm-msg" value="${esc(defMsg(st))}"></div>${wf?'<div class="form-hint" style="color:#d97a7a;margin-bottom:12px">⚠ This commit changes GitHub Actions workflows. Workflows can use repository secrets, so review the changes first.</div>':''}<div class="form-group"><label class="form-label">${st.length} file(s) in one commit</label>${st.map(c=>`<div class="pl-row"><span class="cf-badge ${c.type}">${c.type}</span><span class="pl-main">${esc(c.path)}</span></div>`).join('')}</div>`,{id:'gm-commit',footer:'<button class="btn-secondary" data-x>Cancel</button><button class="btn-primary btn-success" id="cm-go">Commit</button>'});
+ const br=o.querySelector('#cm-br'),note=o.querySelector('#cm-note');
+ GitHub.getRepo().then(r=>{const chk=()=>{note.innerHTML=br.value.trim()===r.default_branch?'<span style="color:#d97a7a">⚠ This commits straight to the default branch. Enter a new branch name and open a pull request to review first.</span>':`A new name creates the branch from ${esc(State.currentBranch)}.`};br.oninput=chk;chk()}).catch(()=>{});
+ o.querySelector('#cm-go').onclick=async e=>{const b=e.target,msg=o.querySelector('#cm-msg').value.trim(),name=br.value.trim();
+  if(!msg){UI.toast('Message required','','warning');return}
+  if(!isValidBranchName(name)){UI.toast('Invalid branch name','Use letters, numbers, - _ . and /','warning');return}
+  b.disabled=true;b.textContent='Committing…';
+  try{await commitStaged(st,msg,name);o.remove()}catch(x){b.disabled=false;b.textContent='Commit';UI.toast('Commit failed',x.message,'error');Terminal.log('err',x.message)}}}
+async function commitStaged(st,msg,br){
+ const from=State.currentBranch,isNew=br!==from&&!State.branches.includes(br),now={},mode={};
+ (await GitHub.getTree(isNew?from:br)).forEach(x=>{if(x.type==='blob'){now[x.path]=x.sha;mode[x.path]=x.mode}});
+ const bad=st.filter(c=>c.type==='A'?now[c.path]:now[c.path]!==c.base).map(c=>c.path);
+ if(bad.length&&!await gmConfirm(`These files changed on GitHub since you drafted them:\n\n${bad.slice(0,8).join('\n')}\n\nCommit anyway and overwrite?`,true))throw new Error('Cancelled. Sync and review the changes first.');
+ if(isNew){await GitHub.createBranch(br,from);State.branches.push(br)}
+ const head=(await API('GET',`/git/ref/heads/${encP(br)}`)).object.sha,hc=await API('GET','/git/commits/'+head),ent=[],put=st.filter(c=>c.type!=='D');
+ for(let i=0;i<put.length;i+=4)await Promise.all(put.slice(i,i+4).map(async c=>{const b=await API('POST','/git/blobs',{content:base64Encode(c.content),encoding:'base64'});ent.push({path:c.path,mode:mode[c.path]||'100644',type:'blob',sha:b.sha})}));
+ st.filter(c=>c.type==='D'&&now[c.path]).forEach(c=>ent.push({path:c.path,mode:mode[c.path],type:'blob',sha:null}));
+ const tree=await API('POST','/git/trees',{base_tree:hc.tree.sha,tree:ent}),nc=await API('POST','/git/commits',{message:msg,tree:tree.sha,parents:[head]});
+ await API('PATCH',`/git/refs/heads/${encP(br)}`,{sha:nc.sha});
+ st.forEach(c=>{const f=State.changedFiles.find(x=>x.path===c.path);if(f)f.status=c.type;else State.changedFiles.push({path:c.path,status:c.type})});UI.renderChangedFiles();
+ Changes.list=Changes.list.filter(c=>c.stage!=='staged');Changes.save();render();
+ State.currentBranch=br;UI.renderBranches();Storage.save();await syncRepo(true);
+ addMessage('system',`✅ Committed ${st.length} file(s) to **${br}** as \`${nc.sha.slice(0,7)}\``);UI.toast('Committed',`${st.length} file(s), ${nc.sha.slice(0,7)}`,'success')}
+
+/* ---------- actions ---------- */
+async function renameFlow(){pick('Rename or move file',files(),async f=>{const n=await ask('Rename or move','New path',f.label);if(!n||n===f.label)return;
+ try{const c=Changes.find(f.label),txt=c?c.content:await blob(flat()[f.label]);if(!isText(txt)){UI.toast('Binary file',"Can't rename binary files here.",'warning');return}
+  Changes.put(n,txt);Changes.del(f.label);UI.toast('Rename drafted',`${f.label} → ${n}`,'success')}catch(e){err(e)}})}
+function deleteFlow(){const m=State.contextFiles;if(m.length){m.forEach(p=>Changes.del(p));UI.toast('Deletion drafted',`${m.length} marked file(s)`,'success');return}
+ pick('Delete file (as draft)',files(),f=>{Changes.del(f.label);UI.toast('Deletion drafted',f.label,'success')})}
+async function delBranch(){if(!ready())return;try{const d=(await GitHub.getRepo()).default_branch;
+ pick('Delete branch on GitHub',State.branches.filter(b=>b!==State.currentBranch&&b!==d).map(b=>({label:b,icon:'⎇'})),async b=>{
+  if(!await gmConfirm(`Delete branch "${b.label}" on GitHub? This happens immediately.`,true))return;
+  try{await API('DELETE','/git/refs/heads/'+encP(b.label));State.branches=State.branches.filter(x=>x!==b.label);UI.renderBranches();UI.toast('Branch deleted',b.label,'success')}catch(e){err(e)}})}catch(e){err(e)}}
+async function compare(){if(!ready())return;try{const base=(await GitHub.getRepo()).default_branch,head=State.currentBranch;
+ if(head===base){UI.toast('Already on default branch',`Switch to another branch to compare with ${base}.`,'info');return}
+ const d=await API('GET',`/compare/${encodeURIComponent(base)}...${encodeURIComponent(head)}`);
+ modal(`${esc(head)} vs ${esc(base)}`,`<div class="pl-sub" style="margin-bottom:8px">${d.ahead_by} ahead, ${d.behind_by} behind</div>`+((d.files||[]).map(f=>`<div class="pl-row"><span class="cf-badge ${f.status==='added'?'A':f.status==='removed'?'D':'M'}">${f.status==='added'?'A':f.status==='removed'?'D':'M'}</span><span class="pl-main">${esc(f.filename)}</span><span class="pl-sub">+${f.additions} −${f.deletions}</span></div>`).join('')||'<div class="tree-empty">No file differences</div>'),{wide:720})}catch(e){err(e)}}
+async function history(){if(!ready())return;const one=State.contextFiles.length===1?State.contextFiles[0]:'';
+ try{const d=await API('GET',`/commits?sha=${encodeURIComponent(State.currentBranch)}&per_page=25${one?'&path='+encodeURIComponent(one):''}`);
+ modal(`Commits: ${esc(one||State.currentBranch)}`,d.map(c=>`<a class="pl-row" href="${esc(c.html_url)}" target="_blank" rel="noopener" style="text-decoration:none"><code>${c.sha.slice(0,7)}</code><span class="pl-main">${esc(c.commit.message.split('\n')[0])}</span><span class="pl-sub">${esc(c.commit.author?.name||'')}</span><span class="pl-sub">${new Date(c.commit.author?.date).toLocaleDateString()}</span></a>`).join('')||'<div class="tree-empty">No commits</div>',{wide:760})}catch(e){err(e)}}
+async function newPR(){try{const base=(await GitHub.getRepo()).default_branch,head=State.currentBranch;
+ if(head===base){UI.toast('Use a feature branch',`You're on ${base}. Create or switch to another branch first.`,'warning');return}
+ const t=await ask('New pull request',`${esc(head)} → ${esc(base)}: title`);if(!t)return;
+ const p=await API('POST','/pulls',{title:t,head,base});UI.toast('Pull request opened','#'+p.number,'success');window.open(p.html_url,'_blank','noopener')}catch(e){err(e)}}
+async function prs(){if(!ready())return;try{const d=await API('GET','/pulls?state=open&per_page=30');
+ const o=modal('Pull requests',`<div style="margin-bottom:10px"><button class="btn-primary" id="pr-new">New pull request from ${esc(State.currentBranch)}</button></div>`+(d.map(p=>`<div class="pl-row"><span class="pl-main"><strong>#${p.number}</strong> ${esc(p.title)}<div class="pl-sub">${esc(p.head.ref)} → ${esc(p.base.ref)}</div></span><a class="cr-btn" href="${esc(p.html_url)}" target="_blank" rel="noopener">Open</a><button class="btn-execute" data-m="${p.number}">Merge</button></div>`).join('')||'<div class="tree-empty">No open pull requests</div>'),{wide:720});
+ o.querySelector('#pr-new').onclick=newPR;
+ o.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{if(!await gmConfirm(`Merge pull request #${b.dataset.m}?`))return;b.disabled=true;
+  try{await API('PUT',`/pulls/${b.dataset.m}/merge`,{merge_method:'merge'});UI.toast('Merged','#'+b.dataset.m,'success');o.remove();syncRepo(true)}catch(e){b.disabled=false;err(e)}})}catch(e){err(e)}}
+async function issues(){if(!ready())return;try{const d=(await API('GET','/issues?state=open&per_page=30')).filter(i=>!i.pull_request);
+ const o=modal('Issues','<div style="margin-bottom:10px"><button class="btn-primary" id="is-new">New issue</button></div>'+(d.map(i=>`<a class="pl-row" href="${esc(i.html_url)}" target="_blank" rel="noopener" style="text-decoration:none"><strong>#${i.number}</strong><span class="pl-main">${esc(i.title)}</span><span class="pl-sub">${esc(i.user.login)}</span></a>`).join('')||'<div class="tree-empty">No open issues</div>'),{wide:720});
+ o.querySelector('#is-new').onclick=async()=>{const t=await ask('New issue','Title');if(!t)return;try{const i=await API('POST','/issues',{title:t});UI.toast('Issue created','#'+i.number,'success');issues()}catch(e){err(e)}}}catch(e){err(e)}}
+const ACTIONS=[['＋','New file',()=>showNewFileModal()],['✎','Edit file',()=>pick('Edit file',files(),f=>openEditor(f.label))],['⇄','Rename',renameFlow],['🗑','Delete',deleteFlow],null,
+['⎇','New branch',()=>showCreateBranchModal()],['✕','Delete branch',delBranch],['≠','Compare',compare],null,
+['🕘','History',history],['⤴','Pull requests',prs],['◎','Issues',issues],null,
+['↻','Sync',()=>syncRepo()],['↗','Open on GitHub',()=>ready()&&window.open(`https://github.com/${State.githubUser}/${State.githubRepo}/tree/${encP(State.currentBranch)}`,'_blank','noopener')]];
+const bar=document.createElement('div');bar.id='actions-bar';
+bar.innerHTML=ACTIONS.map((a,i)=>a?`<button class="act-btn" data-i="${i}"><span>${a[0]}</span>${a[1]}</button>`:'<span class="act-sep"></span>').join('');
+bar.onclick=e=>{const b=e.target.closest('.act-btn');if(b)ACTIONS[b.dataset.i][2]()};$('input-area').before(bar);
+
+/* ---------- wiring into the existing app ---------- */
+window.renderStagedFiles=function(){while(State.stagedFiles.length){const f=State.stagedFiles.shift();Changes.put(f.name,f.content)}render()};
+window.commitStagedFiles=openCommit;
+const _hs=window.handleSend;window.handleSend=function(){const i=$('chat-input');if(i.value.trim()==='/commit-staged'){i.value='';openCommit();return}return _hs.apply(this,arguments)};
+const _rt=UI.renderTree;UI.renderTree=function(){_rt.apply(this,arguments);document.querySelectorAll('#file-tree .tree-item.file').forEach(i=>{if(!i.querySelector('.tree-edit'))i.insertAdjacentHTML('beforeend','<span class="tree-edit" title="Edit (or double-click)">✎</span>')});render()};
+const _sl=Storage.load;Storage.load=function(){const r=_sl.apply(this,arguments);Changes.load();return r};
+const _sy=window.syncRepo;window.syncRepo=async function(){await _sy.apply(this,arguments);if(Changes.k&&Changes.k!==Changes.key())await Changes.load();else render()};
+const _aop=window.addOperationPreview;window.addOperationPreview=function(plan,msgEl){_aop(plan,msgEl);const a=msgEl.querySelector('.op-actions'),ex=a&&a.querySelector('.btn-execute');if(!ex)return;
+ ex.className='btn-cancel';ex.textContent='▶ Execute now';
+ const b=document.createElement('button');b.className='btn-execute';b.textContent='📝 Add to drafts';
+ b.onclick=()=>{let n=0;for(const op of plan.operations||[]){if(op.op==='delete'){Changes.del(op.path);n++}else if((op.op==='create'||op.op==='update')&&typeof op.content==='string'){Changes.put(op.path,op.content);n++}}
+  State.pendingOperation=null;b.disabled=true;b.textContent=n?`Added ${n} to drafts`:'Nothing to add';UI.toast(n?'Added to drafts':'Nothing to add',n?'Review them in the sidebar, then stage and commit.':'Branch and read operations only run with Execute now.',n?'success':'info')};
+ a.prepend(b)};
+window.GM={confirm:gmConfirm,ask,safePath};
+render();
+})();
+</script>
+
+<script>
+(function(){
+const SK='GitMoire_s',VK='GitMoire_vault',$=id=>document.getElementById(id);
+/* secrets live in sessionStorage; localStorage keeps only non-secret settings */
+const _ss=Storage.save;Storage.save=function(){_ss.apply(this,arguments);try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(!r)return;
+ sessionStorage.setItem(SK,JSON.stringify({a:State.apiKey,g:State.githubToken}));r.apiKey='';r.githubToken='';localStorage.setItem(STORAGE_KEY,JSON.stringify(r))}catch{}};
+const _sl=Storage.load;Storage.load=function(){const r=_sl.apply(this,arguments);
+ try{const x=JSON.parse(sessionStorage.getItem(SK)||'null');if(x){State.apiKey=x.a||State.apiKey;State.githubToken=x.g||State.githubToken}}catch{}
+ if(State.apiKey||State.githubToken)Storage.save();return r||!!State.githubToken};
+/* optional encrypted storage (PBKDF2 + AES-GCM) */
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const Vault={async key(p,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])},
+async lock(p){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await this.key(p,salt),new TextEncoder().encode(JSON.stringify({a:State.apiKey,g:State.githubToken})));
+ localStorage.setItem(VK,JSON.stringify({s:b64(salt),i:b64(iv),c:b64(ct)}))},
+async unlock(p){const v=JSON.parse(localStorage.getItem(VK));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(v.i)},await this.key(p,un(v.s)),un(v.c))))}};
+window.GMVault={async save(){const p=$('vault-pass').value;if(p.length<8){UI.toast('Passphrase too short','Use at least 8 characters.','warning');return}
+ if(!State.githubToken&&!State.apiKey){UI.toast('Nothing to save','Save your keys in Settings first.','warning');return}
+ try{await Vault.lock(p);$('vault-pass').value='';UI.toast('Keys encrypted','You will be asked for the passphrase when you reopen GitMoire.','success')}catch(e){UI.toast('Encryption failed',e.message,'error')}},
+ forget(){localStorage.removeItem(VK);UI.toast('Saved keys removed','','success')}};
+const _rs=window.renderSettingsContent;window.renderSettingsContent=function(t){let h=_rs(t);
+ if(t==='repo')h=h.replace('placeholder="ghp_xxxxxxxxxxxx" /></div>','placeholder="ghp_xxxxxxxxxxxx" /><div class="form-hint">Use a fine-grained token limited to this repository (Contents: read and write; add Pull requests and Issues if you use them).</div></div>');
+ if(t==='security')h+=`<div class="form-section"><div class="form-section-title">Remember on this device</div><div class="form-hint" style="margin:0 0 10px">Keys normally live only in this tab and disappear when you close it. Encrypt them with a passphrase to restore them next time.</div><div class="form-group"><input class="form-input" type="password" id="vault-pass" placeholder="Passphrase (8+ characters)"></div><div style="display:flex;gap:8px"><button class="btn-primary" onclick="GMVault.save()">Encrypt and remember</button><button class="btn-secondary" onclick="GMVault.forget()">Forget saved keys</button></div></div>`;
+ return h};
+window.clearAllCredentials=async function(){if(!await GM.confirm('Clear all credentials? This removes keys from this tab and any encrypted copy on this device.',true))return;
+ Storage.clear();localStorage.removeItem(VK);sessionStorage.removeItem(SK);Object.assign(State,{apiKey:'',githubToken:'',githubUser:'',githubRepo:'',provider:'gemini',aiModel:'',connected:false});
+ UI.updateStatus(false,'Not connected');$('repo-pill-text').textContent='No repo connected';closeSettings();UI.toast('Cleared','All credentials removed','success')};
+window.addEventListener('load',async()=>{if(State.githubToken||!localStorage.getItem(VK))return;
+ for(let i=0;i<3;i++){const p=await GM.ask('Unlock saved keys','Passphrase','','password');if(!p)return;
+  try{const x=await Vault.unlock(p);State.apiKey=x.a||'';State.githubToken=x.g||'';Storage.save();UI.updateExpiryBadge();UI.toast('Unlocked','Keys restored for this tab.','success');syncRepo(true);return}catch{UI.toast('Wrong passphrase','','error',2500)}}});
+/* AI plan guards */
+const bad=o=>o.path!==undefined&&!GM.safePath(o.path);
+const _pp=CommandParser.parseOperationPlan;CommandParser.parseOperationPlan=function(t){const p=_pp.call(this,t);
+ if(p&&(p.operations.length>50||p.operations.some(bad))){Terminal.log('warn','Plan rejected: too many operations or an unsafe path');return null}return p};
+const _ro=Executor.runOp.bind(Executor);Executor.runOp=function(op,m){
+ if(bad(op))return Promise.reject(new Error('Blocked unsafe path: '+op.path));
+ if(/^\.github\/workflows\//i.test(op.path||''))return Promise.reject(new Error('Workflow files must go through drafts and the commit review.'));
+ return _ro(op,m)};
+})();
+</script>
+</body>
+</html>
